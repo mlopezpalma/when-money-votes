@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociedades simuladas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{ /* cuaderno de laboratorio: papel frío, tinta azul-negra, rejilla de gráficos pequeños */
+  --fondo:#f6f7f9; --panel:#ffffff; --tinta:#14181f; --tinta2:#4d5665; --linea:#dfe3ea; --acento:#1c5aa8;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
+  --q1:#a9cdf5; --q2:#7fb2ec; --q3:#5596e0; --q4:#2a78d6; --q5:#1c5aa8; --q6:#103c78;
+  --display:"Fraunces",Georgia,serif; --cuerpo:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
+  --fondo:#12151a; --panel:#1a1e25; --tinta:#eceef2; --tinta2:#aab2c0; --linea:#2c323c; --acento:#8bbaf3;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
+  --q1:#2a5f9e; --q2:#3987e5; --q3:#62a1ee; --q4:#8bbaf3; --q5:#b3d2f8; --q6:#e3eefd; } }
+:root[data-theme="dark"]{ color-scheme:dark;
+  --fondo:#12151a; --panel:#1a1e25; --tinta:#eceef2; --tinta2:#aab2c0; --linea:#2c323c; --acento:#8bbaf3;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
+  --q1:#2a5f9e; --q2:#3987e5; --q3:#62a1ee; --q4:#8bbaf3; --q5:#b3d2f8; --q6:#e3eefd; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.5 var(--cuerpo)}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-direction:column;gap:22px}
+h1{font:600 30px/1.15 var(--display);margin:0;text-wrap:balance}
+h2{font:600 19px/1.2 var(--display);margin:0 0 8px}
+p{margin:0;max-width:68ch}
+.sub{color:var(--tinta2)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button,.chip{font:500 13.5px var(--cuerpo);border:1px solid var(--linea);background:var(--panel);color:var(--tinta);
+  padding:7px 12px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acento);border-color:var(--acento);color:var(--fondo)}
+button:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.caja{background:var(--panel);border:1px solid var(--linea);border-radius:10px;padding:16px 18px}
+.lectura ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:80ch}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;font-size:13px}
+.chip i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.chip[aria-pressed="false"]{opacity:.4}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
+.g{background:var(--panel);border:1px solid var(--linea);border-radius:10px;padding:12px 12px 6px;position:relative}
+.g h3{font:600 13.5px var(--cuerpo);margin:0}
+.g small{color:var(--tinta2);font-size:12px;display:block;min-height:2.6em}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:11px var(--cuerpo);fill:var(--tinta2);font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--linea);border-radius:8px;padding:7px 9px;
+  font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.14);z-index:5;min-width:150px;display:none;font-variant-numeric:tabular-nums}
+.tip b{display:block;margin-bottom:3px}
+.tip div{display:flex;gap:6px;align-items:center;justify-content:space-between;white-space:nowrap}
+.tip span i{width:9px;height:3px;display:inline-block;margin-right:5px;vertical-align:middle;border-radius:2px}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 9px;border-bottom:1px solid var(--linea);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--tinta2);font-weight:500}
+.notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.notas li{margin-bottom:5px}
+.notas ul{margin:0;padding-left:18px}
+</style>
+</head>
+<body>
+<main>
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>Sociedades simuladas: quién decide y qué pasa después</h1>
+    <p class="sub">Cada línea es la media de 16 sociedades artificiales de 800 adultos iniciales seguidas durante 200 años. Mismas reglas económicas dentro de cada experimento; cambia quién elige los impuestos, el gasto y la regulación. Los resultados dependen de los supuestos del modelo y no son predicciones.</p>
+  </header>
+  <nav id="tabs" role="tablist" aria-label="Experimentos"></nav>
+  <section class="caja lectura"><h2 id="titulo"></h2><ul id="lectura"></ul></section>
+  <div class="leyenda" id="leyenda" aria-label="Escenarios (pulsa para ocultar o mostrar)"></div>
+  <div class="rejilla" id="rejilla"></div>
+  <section class="caja"><h2>Valores finales (media de los últimos 20 años)</h2><div class="tabla"><table id="tabla"></table></div></section>
+  <section class="notas">
+    <div class="caja"><h2>Cómo leerlo</h2><ul>
+      <li>Las unidades de consumo y PIB son las del modelo: la sociedad parte poco por encima del consumo de subsistencia y la escala es logarítmica donde se indica.</li>
+      <li>kappa es el dial del dinero: 0 significa que el dinero no influye en las elecciones ni en el regulador; a partir de 1 filtra qué programas llegan a las urnas, persuade al votante menos informado y captura al regulador.</li>
+      <li>HHI mide la concentración empresarial: 0 es competencia perfecta y 1 es monopolio.</li>
+      <li>Coincidencia con la mayoría: fracción de elecciones que gana el programa que habría ganado con un voto por persona y sin dinero.</li>
+    </ul></div>
+    <div class="caja"><h2>Lo que no demuestra</h2><ul>
+      <li>La corrupción base de cada régimen, la pérdida por planificación y el freno por rentas minerales son supuestos explícitos; cambiándolos cambia el resultado.</li>
+      <li>El análisis de sensibilidad muestra que el daño del dinero pasa por los monopolios: con demanda más elástica o entrada de empresas más fácil, desaparece.</li>
+      <li>La tecnocracia optimiza la misma medida de bienestar que se dibuja aquí, así que juega con ventaja.</li>
+    </ul></div>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const NOMBRES={dial_del_dinero:"El dial del dinero",tipos_de_democracia:"Tipos de democracia",mundo:"Mundo de cinco países",
+  educacion_y_voto:"Educación y voto",compra_de_votos:"Compra de votos",deuda:"Deuda pública",
+  formas_de_gobierno:"Formas de gobierno",monopolios:"Monopolios",recursos:"Materias primas",poblaciones:"Poblaciones"};
+const MET={consumo_mediano:["Consumo del ciudadano mediano","Escala logarítmica",1,"n"],pib_pc:["PIB por habitante","Escala logarítmica",1,"n"],
+  salario_mediano:["Salario mediano","Renta laboral bruta, escala logarítmica",1,"n"],tasa_ahorro:["Tasa de ahorro","Parte de la renta neta que no se gasta",0,"p"],
+  top1_riqueza:["Riqueza del 1 % más rico","Parte de la riqueza total",0,"p"],gini_riqueza:["Desigualdad de riqueza","Índice de Gini",0,"d"],
+  hhi:["Concentración empresarial","HHI: 1 es monopolio",0,"d"],captura:["Captura del regulador","0 es independiente, 1 es capturado",0,"d"],
+  confianza:["Confianza en el sistema","Media de los adultos, de 0 a 1",0,"d"],recurso_renovable:["Recurso renovable restante","Fracción de la capacidad natural",0,"p"],
+  presion_fiscal:["Ingresos públicos","Como parte del PIB",0,"p"],corrupcion:["Corrupción","Parte de los ingresos públicos desviada",0,"p"],
+  herencia_posicion:["Herencia de la posición social","Correlación entre el rango del padre y el del hijo",0,"d"],
+  extraccion:["Ritmo de extracción elegido","1 es el ritmo de referencia",0,"d"],poblacion:["Población","Personas vivas",0,"n"],
+  fuga_capital:["Capital de residentes en el exterior","Parte de su riqueza",0,"p"],capital_extranjero:["Capital extranjero","Parte del capital instalado en el país",0,"p"],
+  saldo_migratorio:["Saldo migratorio acumulado","En proporción a la población inicial",0,"d"],
+  tasa_actividad:["Adultos que trabajan","Parte de todos los adultos",0,"p"],prestaciones_pib:["Pensiones y subsidios","Como parte del PIB",0,"p"],
+  pension:["Pensión votada","En salarios netos medianos",0,"d"],subsidio_inactividad:["Subsidio de inactividad votado","En salarios netos medianos",0,"d"],
+  edad_jubilacion:["Edad de jubilación votada","Años",0,"n"],deuda_pib:["Deuda pública","Como parte del PIB",0,"p"],
+  educacion:["Nivel educativo medio","De 0 a 1",0,"d"]};
+const SOLO_BIENESTAR=["tasa_actividad","prestaciones_pib","pension","subsidio_inactividad","edad_jubilacion"];
+const SOLO_MUNDO=["fuga_capital","capital_extranjero","saldo_migratorio"];
+const fmt=(v,t)=>v==null?"—":t==="p"?(100*v).toFixed(0)+" %":t==="d"?v.toFixed(2):(Math.abs(v)>=100?v.toFixed(0):v.toFixed(1));
+let D,exp="dial_del_dinero",oculto={};
+const $=id=>document.getElementById(id), css=v=>`var(--${v})`;
+function color(i,n){return exp==="dial_del_dinero"?css("q"+(i+1)):css("s"+(i%8+1));}
+function el(tag,attrs,txt){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;}
+function pinta(){
+  const E=D.experimentos[exp], nombres=Object.keys(E.escenarios), anios=E.anios;
+  $("titulo").textContent=NOMBRES[exp];
+  const ul=$("lectura"); ul.replaceChildren(...D.lecturas[exp].map(t=>{const li=document.createElement("li");li.textContent=t;return li;}));
+  const ley=$("leyenda"); ley.replaceChildren(...nombres.map((n,i)=>{const b=document.createElement("button");b.className="chip";b.type="button";
+    b.setAttribute("aria-pressed",!oculto[n]);const s=document.createElement("i");s.style.background=color(i);b.append(s,n);
+    b.onclick=()=>{oculto[n]=!oculto[n];pinta();};return b;}));
+  const rej=$("rejilla"); rej.replaceChildren();
+  const bien=exp==="compra_de_votos"||exp==="deuda";
+  const mets=D.metricas.filter(m=>(exp==="mundo"||!SOLO_MUNDO.includes(m))&&(bien||!SOLO_BIENESTAR.includes(m))&&(exp==="deuda"||m!=="deuda_pib"));
+  for(const m of mets){
+    const [tit,sub,log,tipo]=MET[m]; const caja=document.createElement("div"); caja.className="g"; caja.id="g-"+m;
+    const h=document.createElement("h3"); h.textContent=tit; const sm=document.createElement("small"); sm.textContent=sub; caja.append(h,sm); rej.append(caja);
+    const W=Math.max(caja.clientWidth-24,220),H=150,ml=38,mr=8,mt=6,mb=20;
+    const vis=nombres.filter(n=>!oculto[n]); let lo=Infinity,hi=-Infinity;
+    for(const n of vis)for(const v of E.escenarios[n].s[m][0])if(v!=null&&(!log||v>0)){lo=Math.min(lo,v);hi=Math.max(hi,v);}
+    if(!isFinite(lo)){lo=0;hi=1;} if(!log){lo=Math.min(lo,0);if(hi<=lo)hi=lo+1;hi*=1.05;} else {lo*=.9;hi*=1.1;}
+    const f=v=>log?Math.log(v):v, X=a=>ml+(a-anios[0])/(anios.at(-1)-anios[0])*(W-ml-mr), Y=v=>mt+(1-(f(v)-f(lo))/(f(hi)-f(lo)))*(H-mt-mb);
+    const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":tit});
+    const ticks=log?[lo/.9,Math.sqrt(lo/.9*hi/1.1),hi/1.1]:[lo,(lo+hi/1.05)/2,hi/1.05];
+    for(const t of ticks){svg.append(el("line",{x1:ml,x2:W-mr,y1:Y(t),y2:Y(t),stroke:css("linea"),"stroke-width":1}));svg.append(el("text",{x:ml-5,y:Y(t)+4,"text-anchor":"end"},fmt(t,tipo)));}
+    for(const a of [anios[0],100,200])svg.append(el("text",{x:X(a),y:H-4,"text-anchor":a===200?"end":a===anios[0]?"start":"middle"},"año "+a));
+    nombres.forEach((n,i)=>{ if(oculto[n])return; let d="",pen=false;
+      E.escenarios[n].s[m][0].forEach((v,k)=>{ if(v==null||(log&&v<=0)){pen=false;return;} d+=(pen?"L":"M")+X(anios[k]).toFixed(1)+" "+Y(v).toFixed(1); pen=true; });
+      svg.append(el("path",{d,fill:"none",stroke:color(i),"stroke-width":2,"stroke-linejoin":"round"})); });
+    const guia=el("line",{y1:mt,y2:H-mb,stroke:css("tinta2"),"stroke-width":1,visibility:"hidden"}); svg.append(guia);
+    const zona=el("rect",{x:ml,y:0,width:W-ml-mr,height:H,fill:"transparent"}); svg.append(zona);
+    const mueve=ev=>{const r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)/r.width*W;
+      const k=Math.max(0,Math.min(anios.length-1,Math.round((px-ml)/(W-ml-mr)*(anios.length-1))));
+      guia.setAttribute("x1",X(anios[k]));guia.setAttribute("x2",X(anios[k]));guia.setAttribute("visibility","visible");
+      const tip=$("tip"); tip.replaceChildren(); const b=document.createElement("b"); b.textContent=tit+" · año "+anios[k]; tip.append(b);
+      nombres.map((n,i)=>[n,i,E.escenarios[n].s[m]]).filter(x=>!oculto[x[0]]).sort((a,b)=>(b[2][0][k]??-1e9)-(a[2][0][k]??-1e9)).forEach(([n,i,s])=>{
+        const fila=document.createElement("div"),iz=document.createElement("span"),c=document.createElement("i"),de=document.createElement("span");
+        c.style.background=color(i); iz.append(c,n); de.textContent=fmt(s[0][k],tipo)+(s[1][k]!=null?"  ("+fmt(s[1][k],tipo)+"–"+fmt(s[2][k],tipo)+")":""); fila.append(iz,de); tip.append(fila);});
+      tip.style.display="block"; const tw=tip.offsetWidth; let x=ev.pageX+14; if(x+tw>window.scrollX+document.documentElement.clientWidth-8)x=ev.pageX-tw-14;
+      tip.style.left=Math.max(8,x)+"px"; tip.style.top=(ev.pageY+12)+"px";};
+    zona.addEventListener("pointermove",mueve); zona.addEventListener("pointerdown",mueve);
+    zona.addEventListener("pointerleave",()=>{guia.setAttribute("visibility","hidden");$("tip").style.display="none";});
+    caja.append(svg);
+  }
+  const cols=["consumo_mediano","salario_mediano","tasa_ahorro","top1_riqueza","gini_riqueza","hhi","confianza","presion_fiscal","recurso_renovable","herencia_posicion","congruencia","edad_muerte"].concat(exp==="mundo"?SOLO_MUNDO:[]).concat(bien?SOLO_BIENESTAR:[]).concat(exp==="deuda"?["deuda_pib","impagos"]:[]);
+  const cab={congruencia:["Coincide con la mayoría",,,"p"],edad_muerte:["Edad media al morir",,,"n"],impagos:["Impagos por simulación",,,"d"]};
+  const t=$("tabla"); t.replaceChildren(); const tr=document.createElement("tr"); const th0=document.createElement("th"); th0.textContent="Escenario"; tr.append(th0);
+  for(const c of cols){const th=document.createElement("th"); th.textContent=(MET[c]||cab[c])[0]; tr.append(th);} t.append(tr);
+  for(const n of nombres){const r=document.createElement("tr"),td=document.createElement("td"); td.textContent=n; r.append(td);
+    for(const c of cols){const d=document.createElement("td"); d.textContent=fmt(E.escenarios[n].fin[c],(MET[c]||cab[c])[3]); r.append(d);} t.append(r);}
+}
+function tabs(){ const nav=$("tabs"); nav.replaceChildren(...Object.keys(D.experimentos).map(k=>{const b=document.createElement("button");b.type="button";b.role="tab";
+  b.textContent=NOMBRES[k];b.setAttribute("aria-selected",k===exp);b.onclick=()=>{exp=k;oculto={};try{location.hash=k.replaceAll("_","-")}catch(e){};tabs();pinta();};return b;})); }
+fetch("datos.json").then(r=>r.json()).then(d=>{D=d; const h=location.hash.slice(1).replaceAll("-","_"); if(D.experimentos[h])exp=h; tabs(); pinta();
+  window.addEventListener("hashchange",()=>{const k=location.hash.slice(1).replaceAll("-","_"); if(D.experimentos[k]&&k!==exp){exp=k;oculto={};tabs();pinta();}});
+  let t; new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(pinta,150);}).observe($("rejilla"));})
+ .catch(e=>{$("titulo").textContent="No se pudieron cargar los datos (datos.json)";});
+</script>
+</body>
+</html>

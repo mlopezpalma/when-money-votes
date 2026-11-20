@@ -1,0 +1,68 @@
+# simpol
+
+Simulador de sociedades artificiales para estudiar formas de gobierno, dinero en la política, monopolios, materias primas, prestaciones y deuda pública. Modelo basado en agentes en Python; la única dependencia del modelo es NumPy (matplotlib solo para las figuras).
+
+Acompaña al libro en preparación «La democracia del dinero» y al artículo «When Money Votes».
+
+**Aviso.** Es un modelo explicativo, no predictivo. Sus resultados dependen de supuestos que se documentan en `docs/REGLAS_DEL_UNIVERSO.md` y se someten a análisis de sensibilidad.
+
+## Uso rápido
+
+```bash
+pip install numpy matplotlib
+python tests/test_basico.py              # pruebas (unos 20 s)
+python ejecutar.py                       # los 10 experimentos generales, 16 semillas (unos 8 min con 2 núcleos)
+python ejecutar.py dial_del_dinero --anios 300 --semillas 30 --n 1500
+python articulo.py canales dial reversibilidad global   # E1-E4 del artículo (unos 15 min)
+python articulo2.py                      # E5-E7 del artículo (unos 8 min)
+python analiza_articulo.py               # tablas con IC y figuras 1-5
+python sensibilidad.py                   # sensibilidad de un parámetro cada vez
+python construir_panel.py                # datos del panel web (panel/index.html)
+```
+
+```python
+from simpol import Sociedad, Parametros, Mundo
+
+s = Sociedad(Parametros(regimen="democracia", poder_dinero=1.5, semilla=1))
+historial = s.simular(200)               # lista de dicts, uno por año
+
+m = Mundo({"A": dict(regimen="democracia"),
+           "B": dict(regimen="autocracia", abundancia_minerales=8)})
+m.simular(200); print(m.migr, m.inv)     # migración y capital cruzado entre países
+```
+
+## Qué se puede cambiar
+
+| Parámetro de `Parametros` | Efecto |
+|---|---|
+| `regimen` | `democracia`, `sorteo`, `tecnocracia`, `oligarquia`, `autocracia` |
+| `poder_dinero` (kappa) | peso del dinero: agenda, persuasión y captura del regulador (`canal_*` los apaga por separado) |
+| `tipo_voto` | `igual`, `impuestos`, `impuestos_puro`, `censitario` |
+| `estado_bienestar` | se votan edad de jubilación, pensión y subsidio de inactividad |
+| `clientelismo` | compra de votos con prestaciones |
+| `deuda_publica`, `regla_fiscal`, `coste_impago` | déficit votable, tope legal e impago |
+| `restriccion_credito` | la educación privada depende de la renta familiar |
+| `rendimientos_escala`, `elasticidad_demanda`, `entrada_base` | tendencia al monopolio |
+| `abundancia_minerales`, `propiedad_recursos` | materias primas |
+
+## Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `simpol/modelo.py` | individuos, empresas, recursos, Estado, demografía, deuda, legitimidad |
+| `simpol/politica.py` | vector de política y programas tipo |
+| `simpol/regimenes.py` | quién decide y cómo evalúa cada votante un programa |
+| `simpol/mundo.py` | varios países: migración, capital, precio de minerales |
+| `simpol/escenarios.py` | definición de los experimentos |
+| `simpol/llm.py` | capa opcional con LLM (probada solo con un LLM simulado) |
+| `docs/` | reglas del universo, estado del arte y encargo del libro |
+| `resultados/`, `resultados_articulo/` | salidas de las simulaciones |
+| `panel/` | panel web interactivo (abrir con un servidor local: `python -m http.server` dentro de `panel/`) |
+
+## Reproducibilidad
+
+Cada simulación queda fijada por su semilla. Los interruptores añadidos después del artículo vienen apagados por defecto y no alteran los resultados de E1-E4.
+
+## Autor
+
+Manuel López Palma, Universitat Politècnica de Catalunya (UPC), Terrassa.

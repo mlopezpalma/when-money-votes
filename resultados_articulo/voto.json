@@ -1,0 +1,2350 @@
+{
+ "E5 vote weighting": {
+  "one person, one vote": {
+   "consumo_mediano": [
+    62.5647,
+    60.2462,
+    65.0745
+   ],
+   "pib_pc": [
+    107.0245,
+    103.9155,
+    109.9445
+   ],
+   "top1_riqueza": [
+    0.0604,
+    0.057,
+    0.064
+   ],
+   "gini_consumo": [
+    0.2524,
+    0.2447,
+    0.2601
+   ],
+   "pobreza_relativa": [
+    0.0676,
+    0.0611,
+    0.0743
+   ],
+   "confianza": [
+    0.8321,
+    0.8298,
+    0.8342
+   ],
+   "presion_fiscal": [
+    0.3092,
+    0.2945,
+    0.3256
+   ],
+   "imp_capital": [
+    0.253,
+    0.2146,
+    0.2926
+   ],
+   "irpf_prog": [
+    0.2657,
+    0.204,
+    0.3272
+   ],
+   "gasto_transferencias": [
+    0.2441,
+    0.2158,
+    0.2727
+   ],
+   "gasto_educacion": [
+    0.291,
+    0.2711,
+    0.3125
+   ],
+   "educacion": [
+    0.7176,
+    0.7121,
+    0.7231
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3786,
+    0.3684,
+    0.3886
+   ],
+   "tasa_actividad": [
+    0.8855,
+    0.8789,
+    0.8929
+   ],
+   "prestaciones_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pension": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "subsidio_inactividad": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "edad_jubilacion": [
+    67.0,
+    67.0,
+    67.0
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.17,
+    0.1596,
+    0.1802
+   ],
+   "log_consumo_periodo": [
+    2.1288,
+    2.1125,
+    2.1466
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actividad_min": [
+    0.6838,
+    0.676,
+    0.6915
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  },
+  "vote = 1 + 5 x taxes paid": {
+   "consumo_mediano": [
+    71.549,
+    70.0523,
+    72.9946
+   ],
+   "pib_pc": [
+    119.7895,
+    117.6527,
+    121.9221
+   ],
+   "top1_riqueza": [
+    0.0582,
+    0.0566,
+    0.0599
+   ],
+   "gini_consumo": [
+    0.2845,
+    0.2792,
+    0.2898
+   ],
+   "pobreza_relativa": [
+    0.0974,
+    0.0918,
+    0.1026
+   ],
+   "confianza": [
+    0.7565,
+    0.7541,
+    0.7591
+   ],
+   "presion_fiscal": [
+    0.229,
+    0.2215,
+    0.2373
+   ],
+   "imp_capital": [
+    0.2,
+    0.1698,
+    0.2305
+   ],
+   "irpf_prog": [
+    0.0952,
+    0.0186,
+    0.1749
+   ],
+   "gasto_transferencias": [
+    0.0928,
+    0.0724,
+    0.1149
+   ],
+   "gasto_educacion": [
+    0.3606,
+    0.3428,
+    0.3775
+   ],
+   "educacion": [
+    0.7141,
+    0.7084,
+    0.7194
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3894,
+    0.3786,
+    0.4009
+   ],
+   "tasa_actividad": [
+    0.9149,
+    0.9079,
+    0.9218
+   ],
+   "prestaciones_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pension": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "subsidio_inactividad": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "edad_jubilacion": [
+    67.0,
+    67.0,
+    67.0
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.2181,
+    0.2066,
+    0.2295
+   ],
+   "log_consumo_periodo": [
+    2.2734,
+    2.2577,
+    2.2898
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actividad_min": [
+    0.7243,
+    0.7122,
+    0.7368
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  },
+  "vote proportional to taxes": {
+   "consumo_mediano": [
+    73.0427,
+    71.4248,
+    74.7154
+   ],
+   "pib_pc": [
+    121.5809,
+    118.7895,
+    124.1407
+   ],
+   "top1_riqueza": [
+    0.0591,
+    0.057,
+    0.0614
+   ],
+   "gini_consumo": [
+    0.2874,
+    0.2823,
+    0.2928
+   ],
+   "pobreza_relativa": [
+    0.0978,
+    0.0937,
+    0.1022
+   ],
+   "confianza": [
+    0.7462,
+    0.743,
+    0.7493
+   ],
+   "presion_fiscal": [
+    0.2191,
+    0.2128,
+    0.225
+   ],
+   "imp_capital": [
+    0.1696,
+    0.1444,
+    0.1974
+   ],
+   "irpf_prog": [
+    0.0699,
+    0.0084,
+    0.1347
+   ],
+   "gasto_transferencias": [
+    0.0908,
+    0.0748,
+    0.108
+   ],
+   "gasto_educacion": [
+    0.352,
+    0.3367,
+    0.369
+   ],
+   "educacion": [
+    0.7084,
+    0.7025,
+    0.7141
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3925,
+    0.383,
+    0.4017
+   ],
+   "tasa_actividad": [
+    0.9214,
+    0.9143,
+    0.9287
+   ],
+   "prestaciones_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pension": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "subsidio_inactividad": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "edad_jubilacion": [
+    67.0,
+    67.0,
+    67.0
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.229,
+    0.2172,
+    0.2408
+   ],
+   "log_consumo_periodo": [
+    2.2749,
+    2.2577,
+    2.2926
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actividad_min": [
+    0.7231,
+    0.7119,
+    0.7351
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  },
+  "census (top half of taxpayers)": {
+   "consumo_mediano": [
+    72.5675,
+    70.6834,
+    74.5103
+   ],
+   "pib_pc": [
+    118.8681,
+    116.3539,
+    121.476
+   ],
+   "top1_riqueza": [
+    0.0555,
+    0.0538,
+    0.0571
+   ],
+   "gini_consumo": [
+    0.2847,
+    0.2804,
+    0.289
+   ],
+   "pobreza_relativa": [
+    0.0984,
+    0.0945,
+    0.102
+   ],
+   "confianza": [
+    0.7404,
+    0.7388,
+    0.742
+   ],
+   "presion_fiscal": [
+    0.2134,
+    0.2067,
+    0.22
+   ],
+   "imp_capital": [
+    0.2151,
+    0.1881,
+    0.2392
+   ],
+   "irpf_prog": [
+    0.1045,
+    0.0367,
+    0.1741
+   ],
+   "gasto_transferencias": [
+    0.0887,
+    0.0725,
+    0.1073
+   ],
+   "gasto_educacion": [
+    0.367,
+    0.3563,
+    0.3784
+   ],
+   "educacion": [
+    0.7093,
+    0.7048,
+    0.7136
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3933,
+    0.3828,
+    0.4034
+   ],
+   "tasa_actividad": [
+    0.9187,
+    0.912,
+    0.9253
+   ],
+   "prestaciones_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pension": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "subsidio_inactividad": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "edad_jubilacion": [
+    67.0,
+    67.0,
+    67.0
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.2089,
+    0.1982,
+    0.2201
+   ],
+   "log_consumo_periodo": [
+    2.2926,
+    2.2742,
+    2.3125
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actividad_min": [
+    0.7303,
+    0.7171,
+    0.7433
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  },
+  "one vote, credit-constrained schooling": {
+   "consumo_mediano": [
+    63.0393,
+    60.9828,
+    65.0313
+   ],
+   "pib_pc": [
+    109.3984,
+    107.2742,
+    111.6418
+   ],
+   "top1_riqueza": [
+    0.0631,
+    0.0586,
+    0.068
+   ],
+   "gini_consumo": [
+    0.2556,
+    0.2464,
+    0.2645
+   ],
+   "pobreza_relativa": [
+    0.0681,
+    0.0621,
+    0.0741
+   ],
+   "confianza": [
+    0.831,
+    0.829,
+    0.833
+   ],
+   "presion_fiscal": [
+    0.3117,
+    0.2975,
+    0.3255
+   ],
+   "imp_capital": [
+    0.2514,
+    0.2155,
+    0.2891
+   ],
+   "irpf_prog": [
+    0.2846,
+    0.222,
+    0.356
+   ],
+   "gasto_transferencias": [
+    0.2272,
+    0.1992,
+    0.2546
+   ],
+   "gasto_educacion": [
+    0.3126,
+    0.2912,
+    0.3334
+   ],
+   "educacion": [
+    0.7263,
+    0.7224,
+    0.7302
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3687,
+    0.359,
+    0.3784
+   ],
+   "tasa_actividad": [
+    0.8904,
+    0.8828,
+    0.898
+   ],
+   "prestaciones_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pension": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "subsidio_inactividad": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "edad_jubilacion": [
+    67.0,
+    67.0,
+    67.0
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.1725,
+    0.1621,
+    0.1839
+   ],
+   "log_consumo_periodo": [
+    2.1431,
+    2.1249,
+    2.1613
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actividad_min": [
+    0.6893,
+    0.6816,
+    0.6974
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  },
+  "tax-proportional, credit-constrained": {
+   "consumo_mediano": [
+    71.6901,
+    69.7106,
+    73.6634
+   ],
+   "pib_pc": [
+    120.4847,
+    117.9708,
+    123.0368
+   ],
+   "top1_riqueza": [
+    0.0598,
+    0.058,
+    0.0617
+   ],
+   "gini_consumo": [
+    0.2918,
+    0.2872,
+    0.2967
+   ],
+   "pobreza_relativa": [
+    0.1015,
+    0.0975,
+    0.1057
+   ],
+   "confianza": [
+    0.7454,
+    0.7428,
+    0.7481
+   ],
+   "presion_fiscal": [
+    0.2214,
+    0.2139,
+    0.2286
+   ],
+   "imp_capital": [
+    0.1881,
+    0.1623,
+    0.2125
+   ],
+   "irpf_prog": [
+    0.0426,
+    -0.0261,
+    0.1144
+   ],
+   "gasto_transferencias": [
+    0.0778,
+    0.0655,
+    0.0921
+   ],
+   "gasto_educacion": [
+    0.3726,
+    0.3554,
+    0.3917
+   ],
+   "educacion": [
+    0.7177,
+    0.7129,
+    0.7223
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3953,
+    0.3846,
+    0.405
+   ],
+   "tasa_actividad": [
+    0.9158,
+    0.9085,
+    0.9231
+   ],
+   "prestaciones_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pension": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "subsidio_inactividad": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "edad_jubilacion": [
+    67.0,
+    67.0,
+    67.0
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.2154,
+    0.2039,
+    0.2285
+   ],
+   "log_consumo_periodo": [
+    2.2678,
+    2.2512,
+    2.2874
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actividad_min": [
+    0.7228,
+    0.7114,
+    0.7353
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  }
+ },
+ "E6 vote buying": {
+  "equal vote, no vote buying": {
+   "consumo_mediano": [
+    70.0176,
+    68.4099,
+    71.6616
+   ],
+   "pib_pc": [
+    119.8397,
+    117.2056,
+    122.5874
+   ],
+   "top1_riqueza": [
+    0.0525,
+    0.0506,
+    0.0544
+   ],
+   "gini_consumo": [
+    0.2583,
+    0.2523,
+    0.2644
+   ],
+   "pobreza_relativa": [
+    0.0753,
+    0.0701,
+    0.0799
+   ],
+   "confianza": [
+    0.8314,
+    0.8298,
+    0.833
+   ],
+   "presion_fiscal": [
+    0.2901,
+    0.281,
+    0.2992
+   ],
+   "imp_capital": [
+    0.3421,
+    0.2912,
+    0.3977
+   ],
+   "irpf_prog": [
+    0.2729,
+    0.2089,
+    0.3385
+   ],
+   "gasto_transferencias": [
+    0.1402,
+    0.1187,
+    0.1624
+   ],
+   "gasto_educacion": [
+    0.3541,
+    0.3389,
+    0.3703
+   ],
+   "educacion": [
+    0.7255,
+    0.721,
+    0.7297
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3585,
+    0.347,
+    0.3697
+   ],
+   "tasa_actividad": [
+    0.9429,
+    0.9392,
+    0.9466
+   ],
+   "prestaciones_pib": [
+    0.0156,
+    0.0134,
+    0.018
+   ],
+   "pension": [
+    0.7576,
+    0.6786,
+    0.8342
+   ],
+   "subsidio_inactividad": [
+    0.2339,
+    0.1848,
+    0.2871
+   ],
+   "edad_jubilacion": [
+    73.9742,
+    73.6299,
+    74.2841
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.1809,
+    0.1699,
+    0.1916
+   ],
+   "log_consumo_periodo": [
+    2.2406,
+    2.2229,
+    2.2595
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actividad_min": [
+    0.7098,
+    0.689,
+    0.7307
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  },
+  "equal vote, loyalty 1": {
+   "consumo_mediano": [
+    70.8488,
+    68.4765,
+    73.1767
+   ],
+   "pib_pc": [
+    118.8026,
+    115.2165,
+    122.1918
+   ],
+   "top1_riqueza": [
+    0.0528,
+    0.05,
+    0.0562
+   ],
+   "gini_consumo": [
+    0.255,
+    0.2489,
+    0.261
+   ],
+   "pobreza_relativa": [
+    0.073,
+    0.0673,
+    0.0785
+   ],
+   "confianza": [
+    0.8328,
+    0.8311,
+    0.8344
+   ],
+   "presion_fiscal": [
+    0.2948,
+    0.284,
+    0.3053
+   ],
+   "imp_capital": [
+    0.4376,
+    0.3965,
+    0.4815
+   ],
+   "irpf_prog": [
+    0.2745,
+    0.1931,
+    0.3583
+   ],
+   "gasto_transferencias": [
+    0.166,
+    0.1359,
+    0.1993
+   ],
+   "gasto_educacion": [
+    0.3414,
+    0.3249,
+    0.3597
+   ],
+   "educacion": [
+    0.723,
+    0.7189,
+    0.7272
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3581,
+    0.3479,
+    0.3678
+   ],
+   "tasa_actividad": [
+    0.9389,
+    0.9321,
+    0.9456
+   ],
+   "prestaciones_pib": [
+    0.0195,
+    0.0171,
+    0.0223
+   ],
+   "pension": [
+    0.9116,
+    0.866,
+    0.9487
+   ],
+   "subsidio_inactividad": [
+    0.2433,
+    0.189,
+    0.2966
+   ],
+   "edad_jubilacion": [
+    73.3541,
+    72.855,
+    73.793
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.1789,
+    0.1694,
+    0.1879
+   ],
+   "log_consumo_periodo": [
+    2.2402,
+    2.2137,
+    2.2653
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    1.025,
+    0.775,
+    1.3
+   ],
+   "actividad_min": [
+    0.6848,
+    0.6622,
+    0.7079
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  },
+  "equal vote, loyalty 3": {
+   "consumo_mediano": [
+    63.092,
+    60.9927,
+    65.0984
+   ],
+   "pib_pc": [
+    109.0022,
+    105.9582,
+    111.7293
+   ],
+   "top1_riqueza": [
+    0.0551,
+    0.0527,
+    0.0577
+   ],
+   "gini_consumo": [
+    0.2561,
+    0.2496,
+    0.2625
+   ],
+   "pobreza_relativa": [
+    0.0719,
+    0.0664,
+    0.0768
+   ],
+   "confianza": [
+    0.8316,
+    0.8296,
+    0.8334
+   ],
+   "presion_fiscal": [
+    0.3121,
+    0.3018,
+    0.3228
+   ],
+   "imp_capital": [
+    0.3757,
+    0.3188,
+    0.4261
+   ],
+   "irpf_prog": [
+    0.2066,
+    0.1394,
+    0.2791
+   ],
+   "gasto_transferencias": [
+    0.1673,
+    0.138,
+    0.1985
+   ],
+   "gasto_educacion": [
+    0.3416,
+    0.3244,
+    0.3596
+   ],
+   "educacion": [
+    0.7265,
+    0.7224,
+    0.7302
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3521,
+    0.3397,
+    0.3648
+   ],
+   "tasa_actividad": [
+    0.9293,
+    0.9207,
+    0.9366
+   ],
+   "prestaciones_pib": [
+    0.0237,
+    0.0206,
+    0.027
+   ],
+   "pension": [
+    0.913,
+    0.8793,
+    0.9442
+   ],
+   "subsidio_inactividad": [
+    0.2393,
+    0.186,
+    0.2912
+   ],
+   "edad_jubilacion": [
+    73.0837,
+    72.6406,
+    73.4936
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.1656,
+    0.1564,
+    0.1741
+   ],
+   "log_consumo_periodo": [
+    2.1366,
+    2.1142,
+    2.1591
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    1.15,
+    0.875,
+    1.425
+   ],
+   "actividad_min": [
+    0.6196,
+    0.605,
+    0.6351
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  },
+  "tax-proportional, no vote buying": {
+   "consumo_mediano": [
+    73.4317,
+    71.3869,
+    75.4814
+   ],
+   "pib_pc": [
+    123.563,
+    120.3901,
+    126.5693
+   ],
+   "top1_riqueza": [
+    0.0589,
+    0.057,
+    0.0609
+   ],
+   "gini_consumo": [
+    0.2881,
+    0.2815,
+    0.2945
+   ],
+   "pobreza_relativa": [
+    0.1034,
+    0.0976,
+    0.1095
+   ],
+   "confianza": [
+    0.7394,
+    0.7366,
+    0.742
+   ],
+   "presion_fiscal": [
+    0.2411,
+    0.2321,
+    0.2505
+   ],
+   "imp_capital": [
+    0.2014,
+    0.1704,
+    0.2328
+   ],
+   "irpf_prog": [
+    0.117,
+    0.0384,
+    0.1938
+   ],
+   "gasto_transferencias": [
+    0.0801,
+    0.0634,
+    0.0965
+   ],
+   "gasto_educacion": [
+    0.3782,
+    0.3597,
+    0.3981
+   ],
+   "educacion": [
+    0.7163,
+    0.7109,
+    0.7213
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3718,
+    0.3611,
+    0.3815
+   ],
+   "tasa_actividad": [
+    0.9537,
+    0.9498,
+    0.9577
+   ],
+   "prestaciones_pib": [
+    0.0114,
+    0.01,
+    0.0129
+   ],
+   "pension": [
+    0.806,
+    0.7439,
+    0.8632
+   ],
+   "subsidio_inactividad": [
+    0.1829,
+    0.14,
+    0.2253
+   ],
+   "edad_jubilacion": [
+    73.5228,
+    73.0422,
+    73.9555
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.2235,
+    0.2125,
+    0.2359
+   ],
+   "log_consumo_periodo": [
+    2.3126,
+    2.2926,
+    2.3328
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actividad_min": [
+    0.7932,
+    0.7789,
+    0.807
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  },
+  "tax-proportional, loyalty 3": {
+   "consumo_mediano": [
+    71.7358,
+    69.7989,
+    73.8128
+   ],
+   "pib_pc": [
+    119.3671,
+    116.9284,
+    121.8639
+   ],
+   "top1_riqueza": [
+    0.0562,
+    0.0544,
+    0.0582
+   ],
+   "gini_consumo": [
+    0.2823,
+    0.2769,
+    0.2874
+   ],
+   "pobreza_relativa": [
+    0.0952,
+    0.09,
+    0.1003
+   ],
+   "confianza": [
+    0.7376,
+    0.7346,
+    0.7408
+   ],
+   "presion_fiscal": [
+    0.24,
+    0.2298,
+    0.2507
+   ],
+   "imp_capital": [
+    0.2329,
+    0.1982,
+    0.2662
+   ],
+   "irpf_prog": [
+    0.1024,
+    0.0404,
+    0.1636
+   ],
+   "gasto_transferencias": [
+    0.0999,
+    0.0822,
+    0.1186
+   ],
+   "gasto_educacion": [
+    0.3603,
+    0.3459,
+    0.375
+   ],
+   "educacion": [
+    0.7083,
+    0.7011,
+    0.715
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3716,
+    0.3613,
+    0.3817
+   ],
+   "tasa_actividad": [
+    0.9396,
+    0.9277,
+    0.9491
+   ],
+   "prestaciones_pib": [
+    0.0177,
+    0.0142,
+    0.0218
+   ],
+   "pension": [
+    0.895,
+    0.8587,
+    0.9277
+   ],
+   "subsidio_inactividad": [
+    0.2497,
+    0.193,
+    0.3047
+   ],
+   "edad_jubilacion": [
+    73.2319,
+    72.696,
+    73.7529
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.1971,
+    0.1835,
+    0.2103
+   ],
+   "log_consumo_periodo": [
+    2.2861,
+    2.2662,
+    2.3055
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    0.9,
+    0.65,
+    1.15
+   ],
+   "actividad_min": [
+    0.7412,
+    0.7241,
+    0.7581
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ]
+  }
+ },
+ "E7 debt, slow growth": {
+  "no debt, no vote buying": {
+   "consumo_mediano": [
+    2.0076,
+    1.948,
+    2.0643
+   ],
+   "pib_pc": [
+    3.0939,
+    3.0186,
+    3.1679
+   ],
+   "top1_riqueza": [
+    0.0589,
+    0.0556,
+    0.0638
+   ],
+   "gini_consumo": [
+    0.2462,
+    0.2386,
+    0.2545
+   ],
+   "pobreza_relativa": [
+    0.0615,
+    0.0565,
+    0.0662
+   ],
+   "confianza": [
+    0.7814,
+    0.7794,
+    0.7833
+   ],
+   "presion_fiscal": [
+    0.3212,
+    0.3091,
+    0.3336
+   ],
+   "imp_capital": [
+    0.4083,
+    0.3577,
+    0.4557
+   ],
+   "irpf_prog": [
+    0.2789,
+    0.192,
+    0.3688
+   ],
+   "gasto_transferencias": [
+    0.1748,
+    0.1516,
+    0.1997
+   ],
+   "gasto_educacion": [
+    0.3392,
+    0.3199,
+    0.3579
+   ],
+   "educacion": [
+    0.7269,
+    0.7231,
+    0.7307
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3471,
+    0.3336,
+    0.3597
+   ],
+   "tasa_actividad": [
+    0.9358,
+    0.9317,
+    0.9396
+   ],
+   "prestaciones_pib": [
+    0.0197,
+    0.0175,
+    0.0218
+   ],
+   "pension": [
+    0.8101,
+    0.742,
+    0.8727
+   ],
+   "subsidio_inactividad": [
+    0.2472,
+    0.2095,
+    0.2846
+   ],
+   "edad_jubilacion": [
+    74.0737,
+    73.7274,
+    74.3828
+   ],
+   "deuda_pib": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gasto_infra": [
+    0.1664,
+    0.1568,
+    0.1769
+   ],
+   "log_consumo_periodo": [
+    0.2949,
+    0.2698,
+    0.3198
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actividad_min": [
+    0.6879,
+    0.6644,
+    0.7122
+   ],
+   "deuda_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ],
+   "consumo_periodo_vs_sin_deuda": [
+    0.0,
+    -0.0245,
+    0.0245
+   ]
+  },
+  "debt, no vote buying": {
+   "consumo_mediano": [
+    1.9741,
+    1.9058,
+    2.0398
+   ],
+   "pib_pc": [
+    2.9867,
+    2.9026,
+    3.0635
+   ],
+   "top1_riqueza": [
+    0.0584,
+    0.0563,
+    0.0611
+   ],
+   "gini_consumo": [
+    0.2463,
+    0.2399,
+    0.2529
+   ],
+   "pobreza_relativa": [
+    0.0587,
+    0.0527,
+    0.0647
+   ],
+   "confianza": [
+    0.7795,
+    0.7775,
+    0.7813
+   ],
+   "presion_fiscal": [
+    0.3218,
+    0.3086,
+    0.3354
+   ],
+   "imp_capital": [
+    0.4015,
+    0.3488,
+    0.4489
+   ],
+   "irpf_prog": [
+    0.3066,
+    0.2361,
+    0.3789
+   ],
+   "gasto_transferencias": [
+    0.175,
+    0.1441,
+    0.2053
+   ],
+   "gasto_educacion": [
+    0.3472,
+    0.3279,
+    0.3665
+   ],
+   "educacion": [
+    0.7257,
+    0.7213,
+    0.7301
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3541,
+    0.3405,
+    0.3671
+   ],
+   "tasa_actividad": [
+    0.9387,
+    0.9334,
+    0.9444
+   ],
+   "prestaciones_pib": [
+    0.0168,
+    0.0146,
+    0.0189
+   ],
+   "pension": [
+    0.7873,
+    0.7258,
+    0.8392
+   ],
+   "subsidio_inactividad": [
+    0.2163,
+    0.1724,
+    0.2635
+   ],
+   "edad_jubilacion": [
+    74.0453,
+    73.7027,
+    74.3515
+   ],
+   "deuda_pib": [
+    0.4405,
+    0.3911,
+    0.4999
+   ],
+   "gasto_infra": [
+    0.1682,
+    0.157,
+    0.1794
+   ],
+   "log_consumo_periodo": [
+    0.2453,
+    0.2225,
+    0.2679
+   ],
+   "impagos": [
+    0.1,
+    0.025,
+    0.2
+   ],
+   "gana_electoralista": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "actividad_min": [
+    0.6977,
+    0.6747,
+    0.7201
+   ],
+   "deuda_max": [
+    0.9888,
+    0.8958,
+    1.0948
+   ],
+   "caida_tras_impago": [
+    -0.0477,
+    4
+   ],
+   "consumo_periodo_vs_sin_deuda": [
+    -0.0484,
+    -0.0696,
+    -0.0258
+   ]
+  },
+  "debt, loyalty 3": {
+   "consumo_mediano": [
+    2.0238,
+    1.9647,
+    2.0802
+   ],
+   "pib_pc": [
+    3.089,
+    3.0199,
+    3.1541
+   ],
+   "top1_riqueza": [
+    0.0552,
+    0.0532,
+    0.057
+   ],
+   "gini_consumo": [
+    0.2479,
+    0.2423,
+    0.2537
+   ],
+   "pobreza_relativa": [
+    0.0662,
+    0.0603,
+    0.0722
+   ],
+   "confianza": [
+    0.7804,
+    0.7782,
+    0.7826
+   ],
+   "presion_fiscal": [
+    0.3174,
+    0.306,
+    0.3299
+   ],
+   "imp_capital": [
+    0.4162,
+    0.3671,
+    0.4697
+   ],
+   "irpf_prog": [
+    0.2601,
+    0.1854,
+    0.3402
+   ],
+   "gasto_transferencias": [
+    0.1336,
+    0.108,
+    0.1587
+   ],
+   "gasto_educacion": [
+    0.348,
+    0.3303,
+    0.3665
+   ],
+   "educacion": [
+    0.7268,
+    0.7219,
+    0.7312
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3444,
+    0.3294,
+    0.3598
+   ],
+   "tasa_actividad": [
+    0.931,
+    0.9258,
+    0.9357
+   ],
+   "prestaciones_pib": [
+    0.0234,
+    0.0209,
+    0.0258
+   ],
+   "pension": [
+    0.9231,
+    0.8868,
+    0.953
+   ],
+   "subsidio_inactividad": [
+    0.2536,
+    0.2048,
+    0.3076
+   ],
+   "edad_jubilacion": [
+    73.4842,
+    73.0337,
+    73.8856
+   ],
+   "deuda_pib": [
+    0.4277,
+    0.3916,
+    0.4616
+   ],
+   "gasto_infra": [
+    0.1907,
+    0.1784,
+    0.203
+   ],
+   "log_consumo_periodo": [
+    0.22,
+    0.1994,
+    0.2406
+   ],
+   "impagos": [
+    0.5,
+    0.35,
+    0.65
+   ],
+   "gana_electoralista": [
+    0.6,
+    0.4,
+    0.8
+   ],
+   "actividad_min": [
+    0.6198,
+    0.6072,
+    0.6323
+   ],
+   "deuda_max": [
+    1.3341,
+    1.2746,
+    1.3865
+   ],
+   "caida_tras_impago": [
+    -0.0841,
+    20
+   ],
+   "consumo_periodo_vs_sin_deuda": [
+    -0.0722,
+    -0.0911,
+    -0.0543
+   ]
+  },
+  "debt, loyalty 3, costless default": {
+   "consumo_mediano": [
+    2.0356,
+    1.9788,
+    2.0907
+   ],
+   "pib_pc": [
+    3.1007,
+    3.0362,
+    3.1618
+   ],
+   "top1_riqueza": [
+    0.0566,
+    0.0545,
+    0.0593
+   ],
+   "gini_consumo": [
+    0.252,
+    0.2462,
+    0.2585
+   ],
+   "pobreza_relativa": [
+    0.0658,
+    0.0601,
+    0.0715
+   ],
+   "confianza": [
+    0.7825,
+    0.7809,
+    0.7842
+   ],
+   "presion_fiscal": [
+    0.3087,
+    0.2972,
+    0.3198
+   ],
+   "imp_capital": [
+    0.4208,
+    0.3725,
+    0.4698
+   ],
+   "irpf_prog": [
+    0.1987,
+    0.1248,
+    0.2708
+   ],
+   "gasto_transferencias": [
+    0.1381,
+    0.1124,
+    0.1635
+   ],
+   "gasto_educacion": [
+    0.3379,
+    0.3214,
+    0.3555
+   ],
+   "educacion": [
+    0.7244,
+    0.7199,
+    0.7287
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3528,
+    0.3361,
+    0.369
+   ],
+   "tasa_actividad": [
+    0.9328,
+    0.9269,
+    0.9382
+   ],
+   "prestaciones_pib": [
+    0.0229,
+    0.0199,
+    0.0257
+   ],
+   "pension": [
+    0.8981,
+    0.8627,
+    0.932
+   ],
+   "subsidio_inactividad": [
+    0.2446,
+    0.2011,
+    0.289
+   ],
+   "edad_jubilacion": [
+    73.3404,
+    72.8152,
+    73.8284
+   ],
+   "deuda_pib": [
+    0.4302,
+    0.39,
+    0.473
+   ],
+   "gasto_infra": [
+    0.1912,
+    0.179,
+    0.2037
+   ],
+   "log_consumo_periodo": [
+    0.2257,
+    0.2047,
+    0.2465
+   ],
+   "impagos": [
+    0.5,
+    0.35,
+    0.65
+   ],
+   "gana_electoralista": [
+    0.55,
+    0.375,
+    0.75
+   ],
+   "actividad_min": [
+    0.6209,
+    0.6088,
+    0.6329
+   ],
+   "deuda_max": [
+    1.3341,
+    1.2766,
+    1.3876
+   ],
+   "caida_tras_impago": [
+    -0.0167,
+    20
+   ],
+   "consumo_periodo_vs_sin_deuda": [
+    -0.0669,
+    -0.0871,
+    -0.0479
+   ]
+  },
+  "debt, loyalty 3, deficit cap 1%": {
+   "consumo_mediano": [
+    1.8182,
+    1.7547,
+    1.8773
+   ],
+   "pib_pc": [
+    2.7487,
+    2.6679,
+    2.8246
+   ],
+   "top1_riqueza": [
+    0.063,
+    0.0579,
+    0.07
+   ],
+   "gini_consumo": [
+    0.2421,
+    0.2346,
+    0.249
+   ],
+   "pobreza_relativa": [
+    0.0543,
+    0.0482,
+    0.0604
+   ],
+   "confianza": [
+    0.7795,
+    0.7775,
+    0.7813
+   ],
+   "presion_fiscal": [
+    0.3441,
+    0.33,
+    0.3563
+   ],
+   "imp_capital": [
+    0.4492,
+    0.402,
+    0.4975
+   ],
+   "irpf_prog": [
+    0.2297,
+    0.1463,
+    0.3229
+   ],
+   "gasto_transferencias": [
+    0.1841,
+    0.1559,
+    0.2134
+   ],
+   "gasto_educacion": [
+    0.3424,
+    0.3202,
+    0.3635
+   ],
+   "educacion": [
+    0.7268,
+    0.7227,
+    0.731
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3576,
+    0.3464,
+    0.368
+   ],
+   "tasa_actividad": [
+    0.9217,
+    0.9136,
+    0.929
+   ],
+   "prestaciones_pib": [
+    0.0286,
+    0.0253,
+    0.0322
+   ],
+   "pension": [
+    0.958,
+    0.9224,
+    0.9838
+   ],
+   "subsidio_inactividad": [
+    0.3123,
+    0.2648,
+    0.356
+   ],
+   "edad_jubilacion": [
+    72.6332,
+    72.0194,
+    73.2203
+   ],
+   "deuda_pib": [
+    0.7177,
+    0.6459,
+    0.7852
+   ],
+   "gasto_infra": [
+    0.1569,
+    0.1487,
+    0.1653
+   ],
+   "log_consumo_periodo": [
+    0.2113,
+    0.1888,
+    0.2325
+   ],
+   "impagos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gana_electoralista": [
+    2.575,
+    2.1,
+    3.05
+   ],
+   "actividad_min": [
+    0.6112,
+    0.5951,
+    0.6284
+   ],
+   "deuda_max": [
+    0.834,
+    0.7983,
+    0.8714
+   ],
+   "caida_tras_impago": [
+    null,
+    0
+   ],
+   "consumo_periodo_vs_sin_deuda": [
+    -0.0802,
+    -0.1006,
+    -0.06
+   ]
+  },
+  "debt, loyalty 3, tax-proportional vote": {
+   "consumo_mediano": [
+    2.1465,
+    2.0974,
+    2.1948
+   ],
+   "pib_pc": [
+    3.1955,
+    3.1358,
+    3.2588
+   ],
+   "top1_riqueza": [
+    0.0647,
+    0.0624,
+    0.0673
+   ],
+   "gini_consumo": [
+    0.2845,
+    0.2805,
+    0.2886
+   ],
+   "pobreza_relativa": [
+    0.0918,
+    0.0877,
+    0.096
+   ],
+   "confianza": [
+    0.6835,
+    0.6795,
+    0.6872
+   ],
+   "presion_fiscal": [
+    0.2455,
+    0.2358,
+    0.2553
+   ],
+   "imp_capital": [
+    0.191,
+    0.1586,
+    0.2241
+   ],
+   "irpf_prog": [
+    0.0968,
+    0.0161,
+    0.1765
+   ],
+   "gasto_transferencias": [
+    0.088,
+    0.0706,
+    0.1079
+   ],
+   "gasto_educacion": [
+    0.3625,
+    0.3391,
+    0.3867
+   ],
+   "educacion": [
+    0.7065,
+    0.6978,
+    0.7142
+   ],
+   "edad_muerte": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "herencia_posicion": [
+    0.3834,
+    0.3687,
+    0.3969
+   ],
+   "tasa_actividad": [
+    0.9451,
+    0.94,
+    0.9499
+   ],
+   "prestaciones_pib": [
+    0.0156,
+    0.0136,
+    0.0176
+   ],
+   "pension": [
+    0.8937,
+    0.8535,
+    0.928
+   ],
+   "subsidio_inactividad": [
+    0.2374,
+    0.1937,
+    0.285
+   ],
+   "edad_jubilacion": [
+    73.0036,
+    72.532,
+    73.4684
+   ],
+   "deuda_pib": [
+    0.3472,
+    0.3053,
+    0.3935
+   ],
+   "gasto_infra": [
+    0.2252,
+    0.209,
+    0.2412
+   ],
+   "log_consumo_periodo": [
+    0.3531,
+    0.3353,
+    0.3718
+   ],
+   "impagos": [
+    0.15,
+    0.05,
+    0.275
+   ],
+   "gana_electoralista": [
+    0.25,
+    0.1,
+    0.425
+   ],
+   "actividad_min": [
+    0.7446,
+    0.7281,
+    0.7608
+   ],
+   "deuda_max": [
+    0.8505,
+    0.7304,
+    0.9783
+   ],
+   "caida_tras_impago": [
+    -0.1475,
+    6
+   ],
+   "consumo_periodo_vs_sin_deuda": [
+    0.0599,
+    0.0407,
+    0.0788
+   ]
+  }
+ }
+}
