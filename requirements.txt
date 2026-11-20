@@ -1,0 +1,5 @@
+# Modelo (simpol/): solo numpy
+numpy>=1.26
+# Análisis, índices de Sobol y figuras
+scipy>=1.11
+matplotlib>=3.8

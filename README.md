@@ -9,7 +9,7 @@ Acompaña al libro en preparación «La democracia del dinero» y al artículo �
 ## Uso rápido
 
 ```bash
-pip install numpy matplotlib
+pip install -r requirements.txt
 python tests/test_basico.py              # pruebas (unos 20 s)
 python ejecutar.py                       # los 10 experimentos generales, 16 semillas (unos 8 min con 2 núcleos)
 python ejecutar.py dial_del_dinero --anios 300 --semillas 30 --n 1500
@@ -19,6 +19,9 @@ python analiza_articulo.py               # tablas con IC y figuras 1-5
 python robustez.py R1 R1b R2 R3          # canales reforzados, formas de captura, constantes políticas
 python robustez2.py R4 R5                # lealtad intermedia y población de 3000 adultos
 python e4_ampliado.py && python analiza_e4.py   # E4 con 10 semillas (6000 simulaciones, unos 45 min)
+python robustez3.py R6 R7 R8             # rejilla psi x persuasión (prerregistrada), 300 años, deuda por crecimiento
+python sobol.py ejecutar 64 && python sobol.py analizar   # índices de Sobol (3584 simulaciones; no convergen, ver CHANGELOG)
+python bienestar_e1.py                   # E1 con consumo medio y log-consumo
 python tests/test_ampliado.py            # 9 pruebas de auditoría con registro
 python sensibilidad.py                   # sensibilidad de un parámetro cada vez
 python construir_panel.py                # datos del panel web (panel/index.html)
@@ -59,7 +62,8 @@ m.simular(200); print(m.migr, m.inv)     # migración y capital cruzado entre pa
 | `simpol/mundo.py` | varios países: migración, capital, precio de minerales |
 | `simpol/escenarios.py` | definición de los experimentos |
 | `simpol/llm.py` | capa opcional con LLM (probada solo con un LLM simulado) |
-| `docs/` | reglas del universo, estado del arte y encargo del libro |
+| `docs/` | ODD completo (`ODD.md`), reglas del universo, auditoría, prerregistro, registro de cambios, estado del arte y encargo del libro |
+| `REPRODUCIBILITY.md` | versiones, órdenes, semillas y desviaciones conocidas |
 | `resultados/`, `resultados_articulo/` | salidas de las simulaciones |
 | `panel/` | panel web interactivo (abrir con un servidor local: `python -m http.server` dentro de `panel/`) |
 

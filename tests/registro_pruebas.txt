@@ -1,10 +1,10 @@
 ok     test_captura_nula_sin_dinero  (0.3 s)
-ok     test_cuotas_de_mercado_suman_uno  (0.3 s)
+ok     test_cuotas_de_mercado_suman_uno  (0.2 s)
 ok     test_presupuesto_normalizado  (0.0 s)
 ok     test_canales_independientes  (0.3 s)
 ok     test_deuda  (0.4 s)
-ok     test_reproducible_con_semilla  (0.9 s)
-ok     test_resultados_originales_intactos  (3.3 s)
-ok     test_regimenes_y_reglas_de_decision  (0.1 s)
+ok     test_reproducible_con_semilla  (0.8 s)
+ok     test_resultados_originales_intactos  (3.5 s)
+ok     test_regimenes_y_reglas_de_decision  (0.2 s)
 ok     test_consistencia_de_indicadores  (0.1 s)
--- 0 fallos, 6 s, 2026-11-20 11:42
+-- 0 fallos, 6 s, 2026-11-20 13:18

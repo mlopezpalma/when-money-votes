@@ -83,3 +83,17 @@ cuotas de mercado, presupuesto, independencia de canales, contabilidad de la deu
 originales intactos, reglas de decisión de cada régimen, consistencia contable). Registro en `tests/registro_pruebas.txt`.
 Una prueba falló en la primera ejecución por un error de la propia prueba (no descontaba la propiedad estatal del margen);
 corregida.
+
+## 6. Estado de las acciones (cierre de la revisión)
+
+| Hallazgo | Estado |
+|---|---|
+| Ecuación de producción incompleta; margen, beneficio y esfuerzo | Corregido en el artículo (3.6) y completo en `docs/ODD.md` 7.1–7.3 |
+| Fórmula de barreras, antimonopolio efectivo × √seguridad, umbral de troceo, salida de empresas | Corregido en el artículo (3.6) y en el ODD 7.7 |
+| Utilidad del votante incompleta | Completa en el ODD 7.9; el artículo remite al ODD |
+| Evasión, educación, herencia, legitimidad | Educación y herencia en el artículo; todo en el ODD 7.4, 7.10 y 7.11 |
+| Movilidad: riqueza frente a renta | La tabla de validación declara que los estadísticos no son homogéneos y añade Charles y Hurst (2003), que mide riqueza |
+| Consumo frente a bienestar | Artículo 5.1 informa de mediana, media, Gini de consumo y log-consumo (`bienestar_e1.py`) |
+| Deriva de propiedad estatal y compresión salarial | **Sin hacer**: no se informa de sus series |
+| Afirmación falsa sobre el menú antimonopolio | Corregida; R1 y R6 comprueban el argumento |
+| Comparación de ahorro | Corregida (inversión bruta/PIB) |
