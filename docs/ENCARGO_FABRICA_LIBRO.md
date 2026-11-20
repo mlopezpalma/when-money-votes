@@ -86,7 +86,7 @@ El libro cuenta cómo se llega a esas dos conclusiones, de qué supuestos depend
 
 - Sin dinero en política, el universo es mucho más igualitario que cualquier economía real (Gini de riqueza cerca de 0,45) y la tasa de ahorro es demasiado alta. Las conclusiones son de signo y mecanismo, no de magnitud.
 - La captura del regulador es una fórmula, no una decisión de lobby de las empresas.
-- El menú electoral tiene 13 programas y ninguno propone eliminar la política antimonopolio; los canales electorales pueden ser débiles por construcción.
+- Los canales electorales pueden ser débiles por construcción. Tres de los 13 programas dejan la política antimonopolio en cero o casi, pero solo dentro de un paquete con otras medidas; las donaciones son proporcionales a la riqueza y no a los beneficios de monopolio, y los dueños de empresas son una minoría entre los donantes.
 - Las transferencias no tienen valor de seguro ni sostienen la demanda; el modelo no puede mostrar sus beneficios.
 - La fuerza con que el beneficiario premia a quien le paga es un supuesto.
 - La mayoría de los votantes trabajan; por eso votan una jubilación tardía. Una población envejecida puede dar otro resultado.
