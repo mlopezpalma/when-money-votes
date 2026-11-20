@@ -57,6 +57,15 @@ if __name__ == "__main__":
     tareas = [(c, sd) for bl in BLOQUES.values() for c in bl.values() for sd in range(S)]
     with ProcessPoolExecutor(2) as ex:
         r = list(ex.map(run, tareas, chunksize=4))
+    # datos por ejecución (revisión H03): sin ellos no se pueden hacer contrastes pareados
+    import csv
+    with open("resultados_articulo/voto_individual.csv", "w", newline="") as f:
+        w = csv.writer(f); cols = FIN + ["log_consumo_periodo", "impagos", "gana_electoralista", "actividad_min", "deuda_max"]
+        w.writerow(["bloque", "escenario", "semilla"] + cols + ["caidas_tras_impago"]); j = 0
+        for nb, bl in BLOQUES.items():
+            for n in bl:
+                for sd in range(S):
+                    q = r[j]; j += 1; w.writerow([nb, n, sd] + [q[k] for k in cols] + [";".join(f"{v:.5f}" for v in q["caidas"])])
     out, i = {}, 0
     for nb, bl in BLOQUES.items():
         out[nb] = {}
@@ -68,9 +77,11 @@ if __name__ == "__main__":
             o["_log"] = [q["log_consumo_periodo"] for q in x]
             out[nb][n] = o
     # E7: consumo medio del periodo relativo al escenario sin deuda
-    e7 = out["E7 debt, slow growth"]; base = np.mean(e7["no debt, no vote buying"]["_log"])
+    # Medida: cambio relativo de la media geométrica (años 21-200, igual peso por año y semilla) del consumo mediano.
+    # Bootstrap PAREADO por semilla: tratamiento y control se remuestrean con los mismos índices (corrección H03).
+    e7 = out["E7 debt, slow growth"]; base = np.array(e7["no debt, no vote buying"]["_log"])
     for n, o in e7.items():
-        lv = np.array(o["_log"]) - base; b = rng.choice(lv, (2000, S)).mean(1)
+        lv = np.array(o["_log"]) - base; b = lv[rng.integers(0, S, (20000, S))].mean(1)
         o["consumo_periodo_vs_sin_deuda"] = [round(float(np.exp(lv.mean()) - 1), 4), round(float(np.exp(np.percentile(b, 2.5)) - 1), 4), round(float(np.exp(np.percentile(b, 97.5)) - 1), 4)]
     for bl in out.values():
         for o in bl.values(): o.pop("_log")

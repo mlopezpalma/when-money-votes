@@ -45,10 +45,20 @@ def test_canales_independientes():
     s = Sociedad(Parametros(**base, canal_agenda=False, canal_persuasion=False)); h = s.simular(40)
     assert all(f["congruencia"] == 1.0 for f in h if f["congruencia"] == f["congruencia"])
     assert max(f["captura"] for f in h) > 0
-    # con los tres apagados, kappa = 2 es idéntico a kappa = 0
-    a = Sociedad(Parametros(**base, canal_agenda=False, canal_persuasion=False, canal_captura=False)).simular(40)
-    b = Sociedad(Parametros(poder_dinero=0.0, semilla=3, n_inicial=300)).simular(40)
-    assert a[-1]["pib"] == b[-1]["pib"] and a[-1]["hhi"] == b[-1]["hhi"]
+    # OJO (revisión H01): con los tres apagados kappa NO queda anulado; sigue la ruta de voz (test_ruta_de_voz)
+
+
+def test_ruta_de_voz():
+    """Cuarta ruta de kappa: voz -> confianza -> participación. Sigue activa con los tres interruptores apagados."""
+    off = dict(canal_agenda=False, canal_persuasion=False, canal_captura=False)
+    a = Sociedad(Parametros(poder_dinero=2.0, semilla=3, n_inicial=300, **off)); b = Sociedad(Parametros(poder_dinero=0.0, semilla=3, n_inicial=300))
+    va, vb = regimenes.voz(a), regimenes.voz(b)
+    assert (va <= vb + 1e-12).all() and va.mean() < vb.mean() - 0.3          # con kappa=2 casi todos tienen menos voz
+    assert abs(va.max() - vb.max()) < 0.05                                    # salvo la cima de la riqueza
+    ha, hb = a.simular(30), b.simular(30)
+    assert max(f["captura"] for f in ha) == 0.0                               # los interruptores sí apagan lo suyo
+    assert all(f["congruencia"] == 1.0 for f in ha if f["congruencia"] == f["congruencia"])
+    assert ha[1]["confianza"] < hb[1]["confianza"] and ha[-1]["confianza"] < hb[-1]["confianza"] - 0.02   # pero la confianza diverge
 
 
 def test_deuda():
@@ -57,8 +67,12 @@ def test_deuda():
     for _ in range(120):
         imp = s.impagos; s.paso(); u = s.ultimo
         assert s.deuda >= -1e-9
-        if s.impagos == imp:      # sin impago: la deuda sube exactamente el déficit primario
+        if s.impagos == imp:      # sin impago: la deuda sube exactamente el déficit TOTAL d·Y (el gasto ya descuenta los intereses)
             assert abs(s.deuda - previa - u["deficit_real"]) < 1e-6 * max(1, s.deuda)
+            # identidad presupuestaria: gasto = ingresos - fuga - intereses + déficit total (salvo truncamiento en cero)
+            neto = u["ingresos"] - u["fuga"] - u["interes"]
+            if neto > 0: assert abs(u["G_total"] - (neto + u["deficit_real"])) < 1e-6 * max(1, u["G_total"])
+            assert u["prestaciones"] <= 0.8 * u["G_total"] + 1e-6
         else:                      # con impago: quita del 60 %
             assert abs(s.deuda - 0.4 * previa) < 1e-6 * max(1, previa)
         assert u["deficit_real"] <= 0.08 * u["Y"] + 1e-9

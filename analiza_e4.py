@@ -13,7 +13,8 @@ for r in filas:
     for m in A: A[m][int(r["punto"]), int(float(r["kappa"]) > 0), S.index(int(r["semilla"]))] = float(r[m])
 completo = not np.isnan(A["consumo_mediano"]).any()
 rng = np.random.default_rng(0)
-def rk(a): return np.argsort(np.argsort(a)).astype(float)
+from scipy.stats import rankdata
+def rk(a): return rankdata(a, method="average")   # rangos medios: el remuestreo introduce empates (H06)
 def prcc(Xm, y):
     Xr = np.column_stack([rk(c) for c in Xm.T]); yr = rk(y); out = []
     for j in range(Xr.shape[1]):
@@ -39,13 +40,16 @@ def resumen(sel):
 out = {"completo": bool(completo), "puntos": N, "semillas_disponibles": S, "diseno_original_2_semillas": resumen([0, 1]) if len(S) >= 2 else None,
        "ampliado": resumen(list(range(len(S))))}
 e, dt, dh = efectos(list(range(len(S))))
-# variabilidad entre semillas: error estándar del efecto por punto y fracción de puntos con signo claro
-lr = np.log(A["consumo_mediano"][:, 1, :] / A["consumo_mediano"][:, 0, :])
-ee = np.nanstd(lr, 1, ddof=1) / np.sqrt(len(S))
-out["variabilidad"] = {"error_estandar_mediano_del_efecto": round(float(np.median(ee)), 3),
-                       "frac_puntos_efecto_negativo_significativo": round(float((e + 1.96 * ee < 0).mean()), 3),
-                       "frac_puntos_efecto_positivo_significativo": round(float((e - 1.96 * ee > 0).mean()), 3),
-                       "frac_puntos_sin_signo_claro": round(float(((e + 1.96 * ee >= 0) & (e - 1.96 * ee <= 0)).mean()), 3)}
+# Variabilidad entre semillas (corrección H06): el estimando es log(media kappa=2 / media kappa=0) por punto.
+# Se remuestrean los PARES de semillas dentro de cada punto y se recalcula ese mismo cociente de medias.
+# Clasificación exploratoria: 10 semillas por punto y sin ajuste por las 300 comparaciones.
+rb = np.random.default_rng(20261120); idx = rb.integers(0, len(S), (20000, len(S))); lo = np.empty(N); hi = np.empty(N)
+for i in range(N):
+    c = A["consumo_mediano"][i]; bsr = np.log(c[1][idx].mean(1) / c[0][idx].mean(1)); lo[i], hi[i] = np.percentile(bsr, [2.5, 97.5])
+ee = (hi - lo) / 3.92
+out["variabilidad"] = {"metodo": "bootstrap pareado de semillas por punto, B=20000, semilla 20261120; exploratorio, sin ajuste por multiplicidad",
+                       "puntos_ic_negativo": int((hi < 0).sum()), "puntos_ic_positivo": int((lo > 0).sum()), "puntos_ic_incluye_cero": int(((lo <= 0) & (hi >= 0)).sum()),
+                       "puntos_efecto_puntual_negativo": int((e < 0).sum()), "semiancho_mediano_ic": round(float(np.median((hi - lo) / 2)), 3)}
 # interacciones: ratio mediano por terciles de psi y de elasticidad de demanda, y por terciles de entrada
 def terc(v): return np.digitize(v, np.percentile(v, [100 / 3, 200 / 3]))
 ps, el, en = (terc(X[:, P.index(k)]) for k in ("rendimientos_escala", "elasticidad_demanda", "entrada_base"))
@@ -54,14 +58,14 @@ out["interaccion_psi_x_entrada"] = [[round(float(np.exp(np.median(e[(ps == i) & 
 out["frac_baja_por_tercil_psi"] = [round(float((e[ps == i] < 0).mean()), 2) for i in range(3)]
 # ¿dónde desaparece el efecto? condiciones de los puntos con ratio >= 0,95
 sin = e >= np.log(0.95)
-out["puntos_sin_efecto"] = {"fraccion": round(float(sin.mean()), 3),
-                            "mediana_parametros_sin_efecto": {p: round(float(np.median(X[sin, j])), 3) for j, p in enumerate(P)},
-                            "mediana_parametros_con_efecto": {p: round(float(np.median(X[~sin, j])), 3) for j, p in enumerate(P)},
-                            "dHHI_mediano_sin_efecto": round(float(np.median(dh[sin])), 3), "dHHI_mediano_con_efecto": round(float(np.median(dh[~sin])), 3)}
+out["puntos_sin_perdida_mayor_5pct"] = {"fraccion": round(float(sin.mean()), 3),
+                            "mediana_parametros_sin_perdida": {p: round(float(np.median(X[sin, j])), 3) for j, p in enumerate(P)},
+                            "mediana_parametros_con_perdida": {p: round(float(np.median(X[~sin, j])), 3) for j, p in enumerate(P)},
+                            "dHHI_mediano_sin_perdida": round(float(np.median(dh[sin])), 3), "dHHI_mediano_con_perdida": round(float(np.median(dh[~sin])), 3)}
 json.dump(out, open(f"{R}/e4_ampliado.json", "w"), indent=1)
 with open(f"{R}/e4_por_punto.csv", "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["punto"] + P + ["log_ratio_consumo", "error_estandar", "d_top1", "d_hhi"])
-    for i in range(N): w.writerow([i] + [round(float(v), 5) for v in X[i]] + [round(float(e[i]), 4), round(float(ee[i]), 4), round(float(dt[i]), 4), round(float(dh[i]), 4)])
+    w = csv.writer(f); w.writerow(["punto"] + P + ["log_ratio_consumo", "ic95_inf", "ic95_sup", "d_top1", "d_hhi"])
+    for i in range(N): w.writerow([i] + [round(float(v), 5) for v in X[i]] + [round(float(e[i]), 4), round(float(lo[i]), 4), round(float(hi[i]), 4), round(float(dt[i]), 4), round(float(dh[i]), 4)])
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 150})
 lab = {"elasticidad_trabajo": "labour elasticity", "ventaja_riqueza": "wealth return advantage", "rendimientos_escala": "returns to scale ψ", "elasticidad_demanda": "demand elasticity ε",
        "entrada_base": "baseline entry e₀", "evasion_max": "max. evasion", "perdida_inseguridad": "insecurity loss", "crecimiento_ptf": "TFP growth", "altruismo_medio": "mean altruism",

@@ -36,7 +36,7 @@ class Politica:
     edad_jubilacion: float = 67.0   # a partir de esta edad no se trabaja
     pension: float = 0.0            # pensión pública, en múltiplos del salario neto mediano
     subsidio_inactividad: float = 0.0  # prestación a quien está en edad de trabajar y no trabaja (ídem)
-    deficit: float = 0.0            # déficit primario buscado, como parte del PIB (solo con deuda_publica=True)
+    deficit: float = 0.0            # déficit TOTAL buscado (intereses incluidos), como parte del PIB (solo con deuda_publica=True)
 
     def normalizada(self) -> "Politica":
         g = np.array([self.gasto_transferencias, self.gasto_educacion, self.gasto_sanidad,

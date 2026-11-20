@@ -12,6 +12,11 @@ for psi in (0.5, 1.0, 1.5, 2.0):
     R6[f"psi={psi:g} | capture only"] = dict(rendimientos_escala=psi, poder_dinero=2.0, canal_agenda=False, canal_persuasion=False)
     for m in (1, 2, 3):
         R6[f"psi={psi:g} | electoral reinforced, persuasion x{m}"] = dict(REF, rendimientos_escala=psi, fuerza_persuasion=0.35 * m)
+# R6c (revisión H01, ejecución nueva del 20-11-2026, NO prerregistrada): control de la ruta de voz en la rejilla de R6
+R6c = {}
+for psi in (0.5, 1.0, 1.5, 2.0):
+    R6c[f"psi={psi:g} | voice only"] = dict(rendimientos_escala=psi, poder_dinero=2.0, canal_agenda=False, canal_persuasion=False, canal_captura=False)
+    R6c[f"psi={psi:g} | voice only, dereg. menu"] = dict(rendimientos_escala=psi, poder_dinero=2.0, canal_agenda=False, canal_persuasion=False, canal_captura=False, menu_desregulador=True)
 R7 = {"no money": dict(poder_dinero=0.0), "electoral only": dict(poder_dinero=2.0, canal_captura=False),
       "capture only": dict(poder_dinero=2.0, canal_agenda=False, canal_persuasion=False), "all three": dict(poder_dinero=2.0)}
 W = dict(estado_bienestar=True, restriccion_credito=True)
@@ -20,7 +25,7 @@ for g in (0.004, 0.008, 0.012, 0.020):
     R8[f"g={g:g} | no debt"] = dict(W, crecimiento_ptf=g)
     R8[f"g={g:g} | debt"] = dict(W, crecimiento_ptf=g, deuda_publica=True)
     R8[f"g={g:g} | debt, loyalty 3"] = dict(W, crecimiento_ptf=g, deuda_publica=True, clientelismo=3.0)
-B = {"R6": (R6, 30, 100, 200), "R7": (R7, 30, 0, 300), "R8": (R8, 30, 0, 200)}
+B = {"R6": (R6, 30, 100, 200), "R6c": (R6c, 30, 100, 200), "R7": (R7, 30, 0, 300), "R8": (R8, 30, 0, 200)}
 
 
 def run(a):

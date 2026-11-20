@@ -27,7 +27,19 @@ def _anchos(m):
     filas[1] = "|" + "|".join("-" * max(3, round(100 * x / sum(w))) for x in w) + "|"
     return "\n".join(filas) + "\n"
 md = re.sub(r"(?:^\|.*\|[ ]*\n){3,}", _anchos, md, flags=re.M)
-md = re.sub(r"```latex\n(.*?)\n```", lambda m: "$$" + m.group(1) + "$$", md, flags=re.S)
+def _ecuacion(m):
+    """LibreOffice sin interfaz no dibuja las fórmulas de Word en el PDF (queda un hueco: incidencia H05 de la revisión).
+    La ecuación se escribe como texto con superíndices y subíndices de pandoc, que sí salen en Word y en PDF."""
+    tex = m.group(1)
+    sub = [(r"\\tfrac\{1\}\{2\}", "½"), (r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2"), (r"\\left|\\right|\\!|\\,", ""), (r"\\varepsilon", "ε"), (r"\\ell", "ℓ"),
+           (r"\\min", "min"), (r"\^\{([^{}]*)\}", r"^\1^"), (r"_\{([^{}]*)\}", r"~\1~"), (r"\s+", " ")]
+    out = []
+    for parte in tex.split("\\qquad"):
+        for a, b in sub: parte = re.sub(a, b, parte)
+        out.append(parte.strip().rstrip(",").strip().replace("-", "−").replace("A L", "A · L").replace("^K", "^ · K").replace("^R", "^ · R").replace("^ (", "^ · (").replace("½ ε m", "½ · ε · m"))
+    assert "\\" not in "".join(out), out
+    return "\n\n".join("> " + o for o in out)
+md = re.sub(r"```latex\n(.*?)\n```", _ecuacion, md, flags=re.S)
 if anon:
     md = re.sub(r"\nManuel López Palma,.*?\n", "\n[Author details removed for peer review]\n", md, count=1)
     md = md.replace("will be deposited in the CoMSES Computational Model Library on submission", "are provided to reviewers as an anonymised supplementary archive and will be deposited in a public model library on acceptance")

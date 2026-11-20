@@ -29,7 +29,7 @@
    "rendimientos_escala": [
     -0.708,
     -0.767,
-    -0.643
+    -0.644
    ],
    "elasticidad_demanda": [
     0.556,
@@ -119,10 +119,10 @@
    "entrada_base": [
     0.212,
     0.09,
-    0.321
+    0.322
    ],
    "evasion_max": [
-    -0.036,
+    -0.035,
     -0.149,
     0.088
    ],
@@ -174,10 +174,12 @@
   "corr_rangos_dHHI_efecto": -0.921
  },
  "variabilidad": {
-  "error_estandar_mediano_del_efecto": 0.085,
-  "frac_puntos_efecto_negativo_significativo": 0.797,
-  "frac_puntos_efecto_positivo_significativo": 0.047,
-  "frac_puntos_sin_signo_claro": 0.157
+  "metodo": "bootstrap pareado de semillas por punto, B=20000, semilla 20261120; exploratorio, sin ajuste por multiplicidad",
+  "puntos_ic_negativo": 241,
+  "puntos_ic_positivo": 17,
+  "puntos_ic_incluye_cero": 42,
+  "puntos_efecto_puntual_negativo": 261,
+  "semiancho_mediano_ic": 0.156
  },
  "interaccion_psi_x_elasticidad": [
   [
@@ -218,9 +220,9 @@
   0.99,
   1.0
  ],
- "puntos_sin_efecto": {
+ "puntos_sin_perdida_mayor_5pct": {
   "fraccion": 0.163,
-  "mediana_parametros_sin_efecto": {
+  "mediana_parametros_sin_perdida": {
    "elasticidad_trabajo": 0.316,
    "ventaja_riqueza": 0.054,
    "rendimientos_escala": 0.189,
@@ -234,7 +236,7 @@
    "herencia_habilidad": 0.394,
    "educacion_inicial": 0.456
   },
-  "mediana_parametros_con_efecto": {
+  "mediana_parametros_con_perdida": {
    "elasticidad_trabajo": 0.357,
    "ventaja_riqueza": 0.078,
    "rendimientos_escala": 1.164,
@@ -248,7 +250,7 @@
    "herencia_habilidad": 0.403,
    "educacion_inicial": 0.45
   },
-  "dHHI_mediano_sin_efecto": 0.0,
-  "dHHI_mediano_con_efecto": 0.673
+  "dHHI_mediano_sin_perdida": 0.0,
+  "dHHI_mediano_con_perdida": 0.673
  }
 }

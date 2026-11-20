@@ -9,6 +9,8 @@ Esta capa añade, una vez por elección y con UNA o DOS llamadas al LLM:
     riqueza, con su renta, edad, estudios y confianza) lee los programas y elige.
     Su elección desplaza las preferencias de todo su decil.
   * las razones que dan quedan en `self.testimonios`: material narrativo para el libro.
+  * OJO: no es solo narrativa. `proponer` añade programas al menú y `votar` modifica las utilidades de cada decil.
+    Desactivada en todos los experimentos del artículo.
 
 Uso:
     from simpol.llm import DecisorLLM, cliente_anthropic

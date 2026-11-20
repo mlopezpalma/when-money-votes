@@ -87,7 +87,10 @@ def pesos_voto(soc, impuestos) -> np.ndarray:
 
 
 def voz(soc) -> np.ndarray:
-    """Cuánto siente cada individuo que el sistema le escucha (0..1)."""
+    """Cuánto siente cada individuo que el sistema le escucha (0..1).
+
+    En democracia depende de kappa DIRECTAMENTE, con independencia de los interruptores de agenda, persuasión y captura:
+    es una cuarta ruta del dinero (voz -> confianza -> participación electoral y malestar). No tiene interruptor propio."""
     rw = rangos(soc.riqueza)
     if soc.regimen == "democracia":
         k = soc.p.poder_dinero

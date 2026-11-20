@@ -76,3 +76,11 @@ Muestreo de Saltelli sobre los 12 parámetros de E4 con secuencia de Sobol (N = 
 Estimadores: Saltelli (2010) para el índice de primer orden y Jansen para el total, con IC por bootstrap sobre los
 puntos base. N = 64 es pequeño para 12 parámetros; los índices se presentarán con sus intervalos y, si estos son
 demasiado anchos para ordenar los parámetros, se dirá así y no se interpretarán.
+
+---
+
+## Nota posterior (20-11-2026, tras la revisión externa)
+
+- Este documento es un plan local versionado en git. No es un registro en un repositorio público independiente.
+- Los dos prerregistros hablan de «canales electorales» frente a «sin dinero» (κ = 0). La revisión señaló que κ actúa además por una cuarta ruta sin interruptor (voz → confianza → participación). El control correcto para aislar los tres canales es κ = 2 con los tres apagados. Se ha ejecutado **después** y no está prerregistrado: `h01_control.py` (E2, semillas 0–39) y `robustez3.py R6c` (rejilla de R6, semillas 100–129).
+- Los intervalos pareados de R8 se calcularon después de ejecutar, a raíz de la revisión; el diseño no cambió.

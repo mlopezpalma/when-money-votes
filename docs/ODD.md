@@ -8,7 +8,7 @@ Model version: the commit after `cefe62c` on `main` (see `REPRODUCIBILITY.md`). 
 
 ## 1. Purpose and patterns
 
-**Purpose.** The model is explanatory, not predictive. It asks through which channels private money, once it carries weight in a democracy, changes the long-run living standard of the median citizen, and how that compares with buying voters with public money (benefits, debt) and with weighting votes by taxes paid. It is designed so that each channel can be switched off separately.
+**Purpose.** The model is explanatory, not predictive. It asks through which channels private money, once it carries weight in a democracy, changes the long-run living standard of the median citizen, and how that compares with buying voters with public money (benefits, debt) and with weighting votes by taxes paid. Three channels of private money (agenda, persuasion, capture) can be switched off separately. A fourth route, voice, has no switch (section 7.11) and stays active whenever κ > 0.
 
 **Patterns used to judge fitness for purpose.** The model is not fitted to data. Its baseline (no money in politics) is compared with orders of magnitude of five stylised facts, reported in the article's validation table:
 
@@ -24,7 +24,7 @@ No pattern about money in politics is used for calibration; the money results ar
 
 ## 2. Entities, state variables and scales
 
-**Scales.** One time step is one year. Runs last 200 years (300 in robustness test R7). Space is not represented. One run simulates one closed country; the multi-country module (`simpol/mundo.py`) is not used in the article.
+**Scales.** One time step is one year. Runs last 200 years (300 in robustness test R7). Space is not represented. One run simulates one closed country; the multi-country module (`simpol/mundo.py`) is not used in the article. Neither is the optional LLM layer (`simpol/llm.py`), which, when enabled, can add programmes to the menu and shift voters' utilities; it is off in every reported experiment.
 
 ### 2.1 Individuals
 
@@ -86,7 +86,7 @@ Regulation: antitrust `antimonopolio` [0, 1], extraction multiplier `extraccion`
 
 Spending shares (normalised to 1): transfers, education, health, infrastructure, security.
 
-Extensions: retirement age `edad_jubilacion` [55, 75], pension and inactivity benefit as multiples of the median net wage [0, 1] and [0, 0.9], target primary deficit `deficit` [0, 0.08] of output.
+Extensions: retirement age `edad_jubilacion` [55, 75], pension and inactivity benefit as multiples of the median net wage [0, 1] and [0, 0.9], target total deficit `deficit` [0, 0.08] of output (interest included; see 7.5).
 
 ---
 
@@ -101,13 +101,15 @@ Each year, in this fixed order (`Sociedad.paso`):
 5. **Legitimacy** (`_legitimidad`): trust is updated, unrest is computed, and a revolution may occur.
 6. **Recording** of about 60 indicators.
 
+The economy of year t runs under the policy chosen at the last election. A policy elected in year t applies from year t + 1. Indicators are recorded at the end of the year, so the recorded policy instruments are those just elected, while the recorded economic outcomes were produced under the previous policy.
+
 All individuals are updated synchronously within each process (vectorised). The run stops early if fewer than 20 adults remain.
 
 ---
 
 ## 4. Design concepts
 
-**Basic principles.** Production is neoclassical (Cobb–Douglas) with a market-power wedge: concentration (HHI) sets a Lerner margin, which produces a deadweight loss and monopoly profit. Returns to scale in firm growth make concentration the default tendency; entry and antitrust oppose it. Politics is a choice among programmes by myopic, partly altruistic voters. Money acts through three channels drawn from political economy: agenda setting by donors, persuasion of less-educated voters, and regulatory capture between elections. Vote weighting, clientelism and public debt are extensions of the same voting rule.
+**Basic principles.** Production is neoclassical (Cobb–Douglas) with a market-power wedge: concentration (HHI) sets a Lerner margin, which produces a deadweight loss and monopoly profit. Returns to scale in firm growth make concentration the default tendency; entry and antitrust oppose it. Politics is a choice among programmes by myopic, partly altruistic voters. Money acts through three switchable channels drawn from political economy (agenda setting by donors, persuasion of less-educated voters, and regulatory capture between elections) and through a fourth, unswitched route: a higher κ lowers the voice of everyone below the top of the wealth distribution, which lowers trust, and trust enters turnout and unrest. Vote weighting, benefit-linked electoral loyalty (parameter `clientelismo` in the code) and public debt are extensions of the same voting rule.
 
 **Emergence.** Wealth distribution, market concentration, the policy path, the size of the state, debt dynamics, defaults, revolutions and regime changes emerge. The mapping from concentration to margin, from margin to capture, and from spending to service indices is imposed.
 
@@ -191,7 +193,7 @@ Revenue R = labour, capital and wealth taxes + royalties + state capital income 
 
 Leakage: χ R goes to the best-connected 1 % (to the clique in autocracy).
 
-Debt extension (`deuda_publica`). Interest rate: 0.02 + reputation premium + 0.05 · max(debt/Y − 0.6, 0). Deficit: min(voted deficit, `regla_fiscal` = 0.08) · Y, zero during austerity. Default occurs if debt/Y > `limite_deuda` = 1.5 or interest > 40 % of revenue. On default: 60 % of the debt is written off and charged to wealth holders in proportion to their capital weights; all wealth then falls by `perdida_bancaria` = 10 %; output falls by `coste_impago` = 10 % the next year (decaying 25 % a year); the reputation premium rises by 2 points (decaying 2 % a year); trust is multiplied by 0.8; and the budget must balance for 10 years.
+Debt extension (`deuda_publica`). Interest rate: 0.02 + reputation premium + 0.05 · max(debt/Y − 0.6, 0). Deficit: D = min(voted deficit, `regla_fiscal` = 0.08) · Y, zero during austerity. D is a **total** deficit: outside defaults, debt(t+1) = debt(t) + D, and spending is G = max(R − leakage − interest, 0) + D, so the primary deficit is D − interest (larger than that only when the floor at zero binds). Interest is paid to wealth holders as capital income. Default occurs if debt/Y > `limite_deuda` = 1.5 or interest > 40 % of revenue. On default: 60 % of the debt is written off and charged to wealth holders in proportion to their capital weights; all wealth then falls by `perdida_bancaria` = 10 %; output falls by `coste_impago` = 10 % the next year (decaying 25 % a year); the reputation premium rises by 2 points (decaying 2 % a year); trust is multiplied by 0.8; and the budget must balance for 10 years.
 
 Spending: G = max(R − leakage − interest, 0) + deficit. Pensions and inactivity benefits are paid first, capped at 80 % of G (scaled down proportionally if they exceed it). The rest is split by the voted shares.
 
@@ -227,13 +229,13 @@ Base rate by regime: democracy and sortition 0.03, technocracy 0.04, oligarchy 0
 
 ### 7.9 Voting
 
-**Menu.** The status quo, five random reforms of it (Gaussian perturbations of each instrument; log-normal of spending shares) and seven archetypes: social-democratic, liberal, minimal state, pro-capital, redistributive, conservationist, collectivist. Three archetypes set antitrust at 0–0.05. Optional additions: a "deregulation" programme equal to the status quo with antitrust 0 (`menu_desregulador`); an "electoralist" programme (clientelism): benefits +0.10, pension +0.10, retirement one year earlier, transfers × 1.3, paid by halving infrastructure and cutting education by 40 %, or by +3 points of deficit when debt is allowed.
+**Menu.** The status quo, five random reforms of it (Gaussian perturbations of each instrument; log-normal of spending shares) and seven archetypes: social-democratic, liberal, minimal state, pro-capital, redistributive, conservationist, collectivist. Three archetypes set antitrust at 0–0.05. Optional additions: a "deregulation" programme equal to the status quo with antitrust 0 (`menu_desregulador`); an "electoralist" programme (present when λ > 0): benefits +0.10, pension +0.10, retirement one year earlier, transfers × 1.3, paid by halving infrastructure and cutting education by 40 %, or by +3 points of deficit when debt is allowed.
 
 **Evaluation (`incidencia`).** For each programme and adult, next year's real net income is computed with this year's economy: labour income (recomputed for who would work under the programme's retirement age and benefit, with the wage adjusting to labour supply), raised by 0.4 · Δantitrust · m; capital income; profit reduced by 0.4 · Δantitrust; resource rent; the programme's taxes; an excess-burden factor (1 − ½ t²)(1 − 0.15 s)(1 − 0.25 z) with t the effective tax rate; the effect of security spending; transfers, benefits, and public education and health valued at cost and weighted (1 − 0.6 · wealth rank). Utility u_i = log(net income_i + expected pension), where a worker counts half the pension weighted by proximity to retirement cubed.
 
 Future index: Φ = 0.5 I_infra + 0.5 I_edu + 0.2 I_health + 0.2 a (1 − s) − 0.4 (extraction − 1) − 0.2 s − 0.2 z − debt burden, with debt burden = 4 d (1 + debt/Y)(1 + 20 · reputation premium) for a deficit d.
 
-Clientelism: for a person receiving a benefit today, λ · 0.3 · clip(log(benefit under programme / benefit today), −1, 1) is added to u_i (λ = `clientelismo`).
+Benefit-linked loyalty: for a person receiving a benefit today, λ · 0.3 · clip(log(benefit under programme / benefit today), −1, 1) is added to u_i (λ = `clientelismo`). Any programme that maintains or raises the benefit is rewarded. This is a reduced form and not clientelism in the strict sense: no benefit is conditional on an individual's vote.
 
 Total: U_i = (1 − h_i)(u_i + 0.5 f_i Φ) + h_i (mean u + 0.5 f_i Φ), with h_i altruism and f_i education.
 
@@ -267,7 +269,7 @@ Inheritance: tax at the voted rate on the excess over mean wealth (net of evasio
 
 Signal_i = 0.30 · clip(c_i / 2c_sub, 0, 1) + 0.20 · relative consumption + 0.25 · voice_i + 0.25 · clip(0.5 + 8 · growth of mean consumption, 0, 1) − 1.2 χ. Trust ← 0.85 trust + 0.15 signal.
 
-Voice in democracy: (vote weight relative to mean, capped at 1) · [1/(1+κ) + κ/(1+κ) · wealth rank⁴]; fixed values in other regimes.
+Voice in democracy: (vote weight relative to mean, capped at 1) · [1/(1+κ) + κ/(1+κ) · wealth rank⁴]; fixed values in other regimes. **This is a fourth route of κ.** It depends on κ directly and not on the three channel switches: with agenda, persuasion and capture off, κ = 2 still lowers the voice of most citizens to about one third, hence their trust, their turnout probability (7.9) and unrest. In the baseline economy its effect on median consumption is not distinguishable from zero (+0.5 [−1.8, +2.7], 40 paired seeds; `h01_control.py`), but trust falls from 0.83 to 0.71.
 
 Unrest: mean over adults of (1 − trust) × (1 if poor, else 0.5), poor meaning consumption below 1.2 c_sub or below half the median. A revolution occurs with probability min(1, 4 · excess) when unrest − repression exceeds `umbral_revuelta` = 0.35. It destroys 15 % of wealth, expropriates half the wealth of the top 1 % and redistributes it, and installs a democracy with probability mean education × 1.4 (× 0.6 if the old regime was a democracy), otherwise an autocracy.
 
@@ -278,11 +280,11 @@ Unrest: mean over adults of (1 − trust) × (1 if poor, else 0.5), poor meaning
 | Experiment | Parameters varied |
 |---|---|
 | E1 dial | κ ∈ {0, 0.5, 1, 2, 4} |
-| E2 channels | `canal_agenda`, `canal_persuasion`, `canal_captura` at κ = 2 |
+| E2 channels | `canal_agenda`, `canal_persuasion`, `canal_captura` at κ = 2, including all three off (voice-route control) |
 | E3 reversibility | κ set to 0 at year 100 or 200 |
 | E4 global sensitivity | 12 parameters in `articulo.RANGOS`, Latin hypercube, 300 points × 10 seeds × κ ∈ {0, 2} |
 | E5 vote weighting | `tipo_voto`, `factor_impuestos`, `restriccion_credito` |
-| E6 vote buying | `estado_bienestar`, `clientelismo` λ ∈ {0 … 4} |
+| E6 benefit-linked loyalty | `estado_bienestar`, `clientelismo` λ ∈ {0 … 4} |
 | E7 debt | `deuda_publica`, `regla_fiscal`, `coste_impago`, `perdida_bancaria`, `crecimiento_ptf` |
 | R1–R8 robustness | see `docs/PREREGISTRO_ROBUSTEZ.md` and `docs/CHANGELOG.md` |
 

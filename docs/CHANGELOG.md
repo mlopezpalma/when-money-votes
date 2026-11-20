@@ -35,13 +35,33 @@ Versión original conservada en la etiqueta git `v1-original`. Los resultados or
 | 20-11 | `construir_manuscrito.py` | Manuscrito en Word y PDF, y versión anonimizada, generados desde el documento de trabajo; se quitan las notas internas | Entregables | — | — |
 
 
+## Segunda ronda: respuesta a la revisión externa (H01–H16), 20-11-2026 por la tarde
+
+| Incidencia | Cambio | Dónde | Resultado |
+|---|---|---|---|
+| H01 | Documentada la cuarta ruta de κ (voz → confianza → participación). Control nuevo: κ = 2 con los tres canales apagados, en E2 (40 semillas) y en la rejilla de R6 (30 semillas). Prueba nueva `test_ruta_de_voz`; eliminada la aserción falsa de que κ = 2 con los canales apagados equivale a κ = 0 | `h01_control.py`, `robustez3.py R6c`, `contrastes.py`, `regimenes.voz`, artículo 3.6 y 5.2, ODD 7.11 | La voz sola: +0,5 [−1,8; +2,7] en consumo; la confianza baja de 0,83 a 0,71. Captura frente al control: −32,6 [−35,8; −29,2]. Captura frente a electoral: −36,2 [−40,0; −32,3] |
+| H02 | R6–R8 y `global.json` ya estaban en el repositorio (no en el paquete que recibió el revisor). Procedencia de cada resultado en `REPRODUCIBILITY.md`. No archivados: diagnóstico de 24 semillas de E6 y comprobación de 6 semillas; el artículo lo dice | `REPRODUCIBILITY.md`, artículo 5.6 | — |
+| H03 | E5–E7 repetidos guardando cada ejecución (agregados idénticos). Bootstrap pareado por semilla; el control contra sí mismo da 0 [0; 0]. Medida definida: media geométrica del consumo mediano, años 21–200 | `articulo2.py`, `voto_individual.csv`, `contrastes.py`, artículo 4 y 5.7 | Deuda: −4,8 % [−8,3; −1,4] (antes [−7,0; −2,6]); con lealtad 3: −7,2 % [−10,0; −4,3]. Los intervalos pareados son más anchos |
+| H04 | «Déficit primario» era falso: el déficit votado es total. Corregido en artículo, ODD, comentarios y pruebas; nueva aserción de la identidad presupuestaria | `politica.py`, `tests/test_ampliado.py`, artículo 3.7, ODD 7.5 | Sin cambio de modelo ni de cifras |
+| H06 | E4: el intervalo por punto remuestrea pares de semillas y recalcula el cociente de medias; PRCC con rangos medios | `analiza_e4.py` | 241 puntos con intervalo negativo, 17 positivo, 42 con cero (coincide con el recálculo del revisor). El 87 % (261 de 300) y los PRCC no cambian |
+| H07 | Retirada la afirmación de que la captura sola reproduce toda la pérdida | artículo, resumen y 5.8 | R2 pareado: +6,2 [0,2; 12,1] con la forma exponencial; con las otras tres el intervalo incluye el cero. En E2 (40 semillas): 0,7 [−4,3; +5,7] |
+| H08 | Contraste pareado de la lealtad con voto por impuestos | artículo 5.6 | −2,3 % [−6,4; +2,2]: no detectado con claridad; no se afirma que desaparezca. Voto igual: −10,1 % [−13,9; −6,4] |
+| H05, H09, H10 | Ecuación de producción visible en el PDF (LibreOffice la dejaba en blanco); cifras de «solo captura» corregidas (0,84 y 0,98); orden anual, utilidad del votante, tope del 70 % y del 80 %, módulo LLM | `construir_manuscrito.py`, artículo 3, ODD | — |
+| H11 | «Impago sin coste» pasa a «sin recesión ni pérdida bancaria»; impagos como eventos con contraste; la caída tras el impago descrita como comparación antes-después | artículo 5.7 | 20 eventos frente a 4 en 40 ejecuciones; diferencia 0,40 [0,20; 0,60] por ejecución |
+| H12 | «Clientelismo» y «compra de votos» pasan a «lealtad electoral vinculada a prestaciones»; retirada la comparación «cinco veces»; título propuesto | artículo | El parámetro del código sigue llamándose `clientelismo` |
+| H13 | Validación rebajada a comparación de plausibilidad; origen de la tabla (E4 de 2 semillas) declarado | artículo 6 | — |
+| H14 | «Permanente» pasa a «persiste al menos 100 años»; R5 y «redistribuye/destruye» acotados | artículo 5.3, 5.8, 7, 8 | — |
+| H15 | OLIGO: Wright y Sengupta (2015), JASSS 18(2) 3; Project Sid con autor Altera.AL | artículo 2 y referencias | Comprobado en la página de JASSS |
+| H16 | Tablas renumeradas (1–6); limitaciones separadas entre modelo base y extensiones; NaN → null en los JSON; declaración de IA ampliada | artículo, `resultados_articulo/` | Pendiente: figuras 3 y 6 sin regenerar, enlace al depósito, guía de JASSS |
+
 ## Pendiente (no hecho)
 
-- Índices de Sobol convergidos (diseño mayor y más semillas por punto).
-- Sensibilidad global de E5–E7 y sensibilidad conjunta de parámetros económicos y políticos.
-- Sensibilidad de las constantes numéricas sin nombre (apartado 9 del ODD).
-- Fuente primaria para la inversión bruta (ahora es secundaria) y fuentes para capital/producto y parte del trabajo.
-- Normas editoriales y política de IA de JASSS: no se han podido consultar en su web (bloqueada para lectura automática).
-- Depósito en CoMSES y repositorio público en GitHub.
-- Revisión independiente (otra IA o una persona) y, a ser posible, una segunda implementación.
-- Figuras en formato vectorial.
+- Figura 3 sin la barra del control de voz y figura 6 con el rótulo antiguo «vote buying»; figuras en formato vectorial.
+- El título del documento de trabajo no se pudo cambiar desde aquí; el PDF y el Word llevan el título propuesto.
+- Controles de voz en R1, R1b, R2, R3, R5 y R7: sus contrastes siguen siendo frente a κ = 0 o entre configuraciones.
+- Datos individuales del diagnóstico de 24 semillas de E6 y de la comprobación macroeconómica de 6 semillas.
+- Sensibilidad global de E5–E7; constantes numéricas sin nombre; Sobol convergido (no exigido por la revisión).
+- Fuente primaria para la inversión bruta; fuentes para capital/producto y parte del trabajo.
+- Guía de envío y política de IA de JASSS (su web no admite lectura automática; la revisión comprobó que remite a COPE).
+- Repositorio público, licencia, depósito en CoMSES y enlace dentro del manuscrito.
+- Revisión por una persona.

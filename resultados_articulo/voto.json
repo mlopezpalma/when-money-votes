@@ -62,9 +62,9 @@
     0.7231
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3786,
@@ -198,9 +198,9 @@
     0.7194
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3894,
@@ -334,9 +334,9 @@
     0.7141
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3925,
@@ -470,9 +470,9 @@
     0.7136
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3933,
@@ -606,9 +606,9 @@
     0.7302
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3687,
@@ -742,9 +742,9 @@
     0.7223
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3953,
@@ -880,9 +880,9 @@
     0.7297
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3585,
@@ -1016,9 +1016,9 @@
     0.7272
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3581,
@@ -1152,9 +1152,9 @@
     0.7302
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3521,
@@ -1288,9 +1288,9 @@
     0.7213
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3718,
@@ -1424,9 +1424,9 @@
     0.715
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3716,
@@ -1562,9 +1562,9 @@
     0.7307
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3471,
@@ -1637,8 +1637,8 @@
    ],
    "consumo_periodo_vs_sin_deuda": [
     0.0,
-    -0.0245,
-    0.0245
+    0.0,
+    0.0
    ]
   },
   "debt, no vote buying": {
@@ -1703,9 +1703,9 @@
     0.7301
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3541,
@@ -1778,8 +1778,8 @@
    ],
    "consumo_periodo_vs_sin_deuda": [
     -0.0484,
-    -0.0696,
-    -0.0258
+    -0.0827,
+    -0.0139
    ]
   },
   "debt, loyalty 3": {
@@ -1844,9 +1844,9 @@
     0.7312
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3444,
@@ -1919,8 +1919,8 @@
    ],
    "consumo_periodo_vs_sin_deuda": [
     -0.0722,
-    -0.0911,
-    -0.0543
+    -0.0998,
+    -0.0432
    ]
   },
   "debt, loyalty 3, costless default": {
@@ -1985,9 +1985,9 @@
     0.7287
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3528,
@@ -2060,8 +2060,8 @@
    ],
    "consumo_periodo_vs_sin_deuda": [
     -0.0669,
-    -0.0871,
-    -0.0479
+    -0.096,
+    -0.0357
    ]
   },
   "debt, loyalty 3, deficit cap 1%": {
@@ -2126,9 +2126,9 @@
     0.731
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3576,
@@ -2201,8 +2201,8 @@
    ],
    "consumo_periodo_vs_sin_deuda": [
     -0.0802,
-    -0.1006,
-    -0.06
+    -0.108,
+    -0.051
    ]
   },
   "debt, loyalty 3, tax-proportional vote": {
@@ -2267,9 +2267,9 @@
     0.7142
    ],
    "edad_muerte": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "herencia_posicion": [
     0.3834,
@@ -2342,8 +2342,8 @@
    ],
    "consumo_periodo_vs_sin_deuda": [
     0.0599,
-    0.0407,
-    0.0788
+    0.0309,
+    0.0916
    ]
   }
  }
