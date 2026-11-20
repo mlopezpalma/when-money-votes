@@ -2,7 +2,7 @@
 
 This document follows the ODD protocol (Overview, Design concepts, Details) in its second update (Grimm et al. 2020, *JASSS* 23(2) 7, doi:10.18564/jasss.4259). It describes the model as implemented in `simpol/modelo.py`, `simpol/regimenes.py` and `simpol/politica.py` at the commit that accompanies the article. Parameter names in `code font` are the names used in the source. Where the article simplifies an equation, the full form is given here.
 
-Model version: commit recorded in `REPRODUCIBILITY.md`. Language: Python 3 with NumPy.
+Model version: the commit after `cefe62c` on `main` (see `REPRODUCIBILITY.md`). Language: Python 3 with NumPy.
 
 ---
 
