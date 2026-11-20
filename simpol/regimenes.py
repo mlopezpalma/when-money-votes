@@ -26,6 +26,34 @@ def kappa(soc) -> float:
             "oligarquia": max(k, 2.0), "autocracia": max(k, 1.5)}.get(soc.regimen, k)
 
 
+def captura(p, x: float) -> float:
+    """Captura del regulador en función de x = kappa * margen de Lerner. Todas las formas valen 0 en x = 0,
+    crecen con x, están acotadas en [0, 1] y coinciden en C = 0,5 en el mismo punto x* = ln2 / c,
+    de modo que solo difieren en la FORMA, no en la intensidad (c = intensidad_captura).
+      exp        1 - exp(-c x)                     referencia (cóncava)
+      lineal     min(1, x / (2 x*))                proporcional con techo
+      logistica  [s(a(x-b)) - s(-ab)] / [1 - s(-ab)], con ab = 2   (en S: umbral y saturación)
+      potencia   1 - exp(-ln2 (x/x*)^2)            convexa al principio (arranque lento)"""
+    c = p.intensidad_captura
+    x = max(float(x), 0.0)
+    if c <= 0 or x == 0:
+        return 0.0
+    xs = np.log(2) / c
+    f = p.forma_captura
+    if f == "exp":
+        return float(1 - np.exp(-c * x))
+    if f == "lineal":
+        return float(min(1.0, x / (2 * xs)))
+    if f == "logistica":
+        s = lambda z: 1 / (1 + np.exp(-z))
+        a = (2 + np.log((0.5 * (1 + s(-2))) / (1 - 0.5 * (1 + s(-2))))) / xs
+        b = 2 / a
+        return float((s(a * (x - b)) - s(-2)) / (1 - s(-2)))
+    if f == "potencia":
+        return float(1 - np.exp(-np.log(2) * (x / xs) ** 2))
+    raise ValueError(f"forma_captura desconocida: {f}")
+
+
 def tasa_corrupcion(soc) -> float:
     """Parte de los ingresos públicos desviada. Supuesto (teoría del selectorado): cuanto
     menor es la coalición a la que el gobierno debe contentar, más se reparte en privado."""
@@ -175,6 +203,9 @@ def decidir(soc):
     """Devuelve (nueva Politica, info)."""
     p, r = soc.p, soc.rng
     cands = candidatas(soc.politica, r, extendido=p.estado_bienestar, deuda=p.deuda_publica)
+    if p.menu_desregulador:   # desregular sin tener que comprar el resto de un paquete
+        from dataclasses import replace as _rep
+        cands.append(_rep(soc.politica, nombre="desregulacion", antimonopolio=0.0))
     if p.estado_bienestar and p.clientelismo > 0:
         cands.append(electoralista(soc.politica, p.deuda_publica))
     llm = p.decisor_llm
@@ -202,14 +233,16 @@ def decidir(soc):
         # referencia: una persona, un voto y sin dinero
         limpio, _ = _dos_vueltas((U + ruido)[vota], np.ones(vota.sum()))
         # donaciones: grandes fortunas + pequeño donante
-        don = 0.01 * w * (rw >= 0.9) + 0.002 * np.median(w)
+        don = p.tasa_donacion * w * (rw >= 0.9) + 0.002 * np.median(w)
+        if p.donacion_beneficios > 0:   # los dueños de empresas donan en proporción a su beneficio de monopolio
+            don = don + p.donacion_beneficios * (soc.ultimo["beneficio"] * soc.ultimo["cuota_ben"])[ad]
         M = np.bincount(U.argmax(1), weights=don, minlength=len(cands))
         vivos = np.ones(len(cands), bool)
         if k > 0 and p.canal_agenda:
-            n_keep = max(2, int(np.ceil(len(cands) / (1 + 2 * k))))
+            n_keep = max(2, int(np.ceil(len(cands) / (1 + p.agenda_dureza * k))))
             vivos[:] = False
             vivos[np.argsort(M)[-n_keep:]] = True
-        Up = U + ruido + k * p.canal_persuasion * 0.35 * (1 - edu)[:, None] * (M / max(M.max(), 1e-9))[None, :]
+        Up = U + ruido + k * p.canal_persuasion * p.fuerza_persuasion * (1 - edu)[:, None] * (M / max(M.max(), 1e-9))[None, :]
         Up[:, ~vivos] = -np.inf
         if llm is not None and hasattr(llm, "votar"):
             try:

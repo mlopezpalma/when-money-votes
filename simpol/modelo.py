@@ -57,6 +57,14 @@ class Parametros:
                                     # electoralista y los beneficiarios premian a quien mantiene su prestación
     restriccion_credito: bool = False  # True: la educación privada depende de lo que la familia puede pagar
     coste_educacion: float = 1.5    # renta (en medianas) con la que una familia costea sola toda la educación
+    # --- constantes políticas (antes fijas en el código; los valores por defecto son los originales) ---
+    intensidad_captura: float = 8.0   # c en la función de captura
+    forma_captura: str = "exp"        # exp | lineal | logistica | potencia (ver regimenes.captura)
+    fuerza_persuasion: float = 0.35   # utilidad que añade la publicidad al votante sin formación
+    tasa_donacion: float = 0.01       # parte de su riqueza que dona el decil más rico
+    agenda_dureza: float = 2.0        # programas en la papeleta = techo(n / (1 + dureza*kappa))
+    donacion_beneficios: float = 0.0  # parte del beneficio de monopolio que los dueños donan (0 = original)
+    menu_desregulador: bool = False   # True: se ofrece además el statu quo sin política antimonopolio
     canal_agenda: bool = True       # los tres canales del dinero se pueden apagar por separado
     canal_persuasion: bool = True
     canal_captura: bool = True
@@ -346,7 +354,7 @@ class Sociedad:
         c = self.emp_cuota
         F = c.size
         # captura regulatoria: el dinero compra indulgencia del regulador
-        self.captura = (1 - np.exp(-regimenes.kappa(self) * 8 * self.ultimo["lerner"])) * p.canal_captura
+        self.captura = regimenes.captura(p, regimenes.kappa(self) * self.ultimo["lerner"]) * p.canal_captura
         # crecimiento: Gibrat + ventaja del grande
         c = c * np.exp(0.02 * p.rendimientos_escala * np.clip(c * F - 1, -1, 5) + r.normal(0, 0.08, F))
         c /= c.sum()
