@@ -16,6 +16,10 @@ python ejecutar.py dial_del_dinero --anios 300 --semillas 30 --n 1500
 python articulo.py canales dial reversibilidad global   # E1-E4 del artículo (unos 15 min)
 python articulo2.py                      # E5-E7 del artículo (unos 8 min)
 python analiza_articulo.py               # tablas con IC y figuras 1-5
+python robustez.py R1 R1b R2 R3          # canales reforzados, formas de captura, constantes políticas
+python robustez2.py R4 R5                # lealtad intermedia y población de 3000 adultos
+python e4_ampliado.py && python analiza_e4.py   # E4 con 10 semillas (6000 simulaciones, unos 45 min)
+python tests/test_ampliado.py            # 9 pruebas de auditoría con registro
 python sensibilidad.py                   # sensibilidad de un parámetro cada vez
 python construir_panel.py                # datos del panel web (panel/index.html)
 ```

@@ -1,0 +1,254 @@
+{
+ "completo": true,
+ "puntos": 300,
+ "semillas_disponibles": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "diseno_original_2_semillas": {
+  "semillas": 2,
+  "prcc": {
+   "elasticidad_trabajo": [
+    0.023,
+    -0.096,
+    0.153
+   ],
+   "ventaja_riqueza": [
+    -0.077,
+    -0.196,
+    0.061
+   ],
+   "rendimientos_escala": [
+    -0.708,
+    -0.767,
+    -0.643
+   ],
+   "elasticidad_demanda": [
+    0.556,
+    0.49,
+    0.618
+   ],
+   "entrada_base": [
+    0.177,
+    0.071,
+    0.291
+   ],
+   "evasion_max": [
+    -0.031,
+    -0.141,
+    0.082
+   ],
+   "perdida_inseguridad": [
+    0.025,
+    -0.092,
+    0.153
+   ],
+   "crecimiento_ptf": [
+    -0.281,
+    -0.378,
+    -0.172
+   ],
+   "altruismo_medio": [
+    -0.044,
+    -0.152,
+    0.063
+   ],
+   "sigma_habilidad": [
+    0.106,
+    0.003,
+    0.216
+   ],
+   "herencia_habilidad": [
+    0.048,
+    -0.083,
+    0.16
+   ],
+   "educacion_inicial": [
+    -0.015,
+    -0.113,
+    0.091
+   ]
+  },
+  "frac_consumo_baja": [
+   0.88,
+   0.843,
+   0.917
+  ],
+  "frac_baja_mas_10pct": 0.797,
+  "frac_sube_mas_10pct": 0.07,
+  "ratio_p10_p50_p90": [
+   0.238,
+   0.515,
+   1.032
+  ],
+  "frac_top1_sube": 1.0,
+  "frac_hhi_sube": 0.933,
+  "corr_rangos_dHHI_efecto": -0.89
+ },
+ "ampliado": {
+  "semillas": 10,
+  "prcc": {
+   "elasticidad_trabajo": [
+    0.033,
+    -0.067,
+    0.145
+   ],
+   "ventaja_riqueza": [
+    -0.098,
+    -0.223,
+    0.029
+   ],
+   "rendimientos_escala": [
+    -0.772,
+    -0.816,
+    -0.712
+   ],
+   "elasticidad_demanda": [
+    0.632,
+    0.561,
+    0.696
+   ],
+   "entrada_base": [
+    0.212,
+    0.09,
+    0.321
+   ],
+   "evasion_max": [
+    -0.036,
+    -0.149,
+    0.088
+   ],
+   "perdida_inseguridad": [
+    -0.004,
+    -0.108,
+    0.121
+   ],
+   "crecimiento_ptf": [
+    -0.303,
+    -0.423,
+    -0.19
+   ],
+   "altruismo_medio": [
+    -0.055,
+    -0.2,
+    0.051
+   ],
+   "sigma_habilidad": [
+    0.079,
+    -0.033,
+    0.176
+   ],
+   "herencia_habilidad": [
+    -0.022,
+    -0.137,
+    0.084
+   ],
+   "educacion_inicial": [
+    0.003,
+    -0.102,
+    0.128
+   ]
+  },
+  "frac_consumo_baja": [
+   0.87,
+   0.83,
+   0.903
+  ],
+  "frac_baja_mas_10pct": 0.793,
+  "frac_sube_mas_10pct": 0.033,
+  "ratio_p10_p50_p90": [
+   0.235,
+   0.511,
+   1.024
+  ],
+  "frac_top1_sube": 1.0,
+  "frac_hhi_sube": 0.94,
+  "corr_rangos_dHHI_efecto": -0.921
+ },
+ "variabilidad": {
+  "error_estandar_mediano_del_efecto": 0.085,
+  "frac_puntos_efecto_negativo_significativo": 0.797,
+  "frac_puntos_efecto_positivo_significativo": 0.047,
+  "frac_puntos_sin_signo_claro": 0.157
+ },
+ "interaccion_psi_x_elasticidad": [
+  [
+   0.91,
+   0.96,
+   0.97
+  ],
+  [
+   0.31,
+   0.39,
+   0.66
+  ],
+  [
+   0.21,
+   0.34,
+   0.59
+  ]
+ ],
+ "interaccion_psi_x_entrada": [
+  [
+   0.72,
+   0.92,
+   1.01
+  ],
+  [
+   0.47,
+   0.46,
+   0.48
+  ],
+  [
+   0.3,
+   0.37,
+   0.39
+  ]
+ ],
+ "frac_baja_por_tercil_psi": [
+  0.62,
+  0.99,
+  1.0
+ ],
+ "puntos_sin_efecto": {
+  "fraccion": 0.163,
+  "mediana_parametros_sin_efecto": {
+   "elasticidad_trabajo": 0.316,
+   "ventaja_riqueza": 0.054,
+   "rendimientos_escala": 0.189,
+   "elasticidad_demanda": 2.649,
+   "entrada_base": 3.168,
+   "evasion_max": 0.544,
+   "perdida_inseguridad": 0.181,
+   "crecimiento_ptf": 0.02,
+   "altruismo_medio": 0.276,
+   "sigma_habilidad": 0.522,
+   "herencia_habilidad": 0.394,
+   "educacion_inicial": 0.456
+  },
+  "mediana_parametros_con_efecto": {
+   "elasticidad_trabajo": 0.357,
+   "ventaja_riqueza": 0.078,
+   "rendimientos_escala": 1.164,
+   "elasticidad_demanda": 2.582,
+   "entrada_base": 2.097,
+   "evasion_max": 0.494,
+   "perdida_inseguridad": 0.205,
+   "crecimiento_ptf": 0.02,
+   "altruismo_medio": 0.247,
+   "sigma_habilidad": 0.555,
+   "herencia_habilidad": 0.403,
+   "educacion_inicial": 0.45
+  },
+  "dHHI_mediano_sin_efecto": 0.0,
+  "dHHI_mediano_con_efecto": 0.673
+ }
+}

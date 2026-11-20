@@ -1,0 +1,372 @@
+{
+ "psi=2, no money": {
+  "parametros": {
+   "rendimientos_escala": 2.0,
+   "poder_dinero": 0.0
+  },
+  "semillas": 40,
+  "consumo_mediano": [
+   50.0997,
+   47.9693,
+   52.5455
+  ],
+  "bienestar": [
+   4.6272,
+   4.586,
+   4.671
+  ],
+  "pib_pc": [
+   91.4622,
+   88.8241,
+   94.4169
+  ],
+  "top1_riqueza": [
+   0.101,
+   0.0903,
+   0.1114
+  ],
+  "gini_riqueza": [
+   0.4525,
+   0.4449,
+   0.4595
+  ],
+  "hhi": [
+   0.1452,
+   0.1265,
+   0.1649
+  ],
+  "captura": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "confianza": [
+   0.8239,
+   0.8209,
+   0.827
+  ],
+  "congruencia": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "antimonopolio": [
+   0.7978,
+   0.7527,
+   0.8478
+  ],
+  "imp_capital": [
+   0.3414,
+   0.307,
+   0.3774
+  ],
+  "presion_fiscal": [
+   0.3458,
+   0.3331,
+   0.3593
+  ],
+  "gasto_transferencias": [
+   0.2655,
+   0.2385,
+   0.2896
+  ]
+ },
+ "psi=2, electoral original": {
+  "parametros": {
+   "rendimientos_escala": 2.0,
+   "poder_dinero": 2.0,
+   "canal_captura": false
+  },
+  "semillas": 40,
+  "consumo_mediano": [
+   61.1976,
+   59.1932,
+   63.2683
+  ],
+  "bienestar": [
+   4.8349,
+   4.7995,
+   4.8694
+  ],
+  "pib_pc": [
+   105.7642,
+   103.1395,
+   108.3668
+  ],
+  "top1_riqueza": [
+   0.0927,
+   0.0868,
+   0.0993
+  ],
+  "gini_riqueza": [
+   0.4908,
+   0.4842,
+   0.4977
+  ],
+  "hhi": [
+   0.0848,
+   0.078,
+   0.0931
+  ],
+  "captura": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "confianza": [
+   0.7053,
+   0.7038,
+   0.7068
+  ],
+  "congruencia": [
+   0.5238,
+   0.4125,
+   0.6287
+  ],
+  "antimonopolio": [
+   0.9655,
+   0.9455,
+   0.9828
+  ],
+  "imp_capital": [
+   0.03,
+   0.0168,
+   0.0461
+  ],
+  "presion_fiscal": [
+   0.219,
+   0.2103,
+   0.2277
+  ],
+  "gasto_transferencias": [
+   0.0883,
+   0.072,
+   0.1076
+  ]
+ },
+ "psi=2, electoral reinforced": {
+  "parametros": {
+   "rendimientos_escala": 2.0,
+   "poder_dinero": 2.0,
+   "canal_captura": false,
+   "menu_desregulador": true,
+   "donacion_beneficios": 0.1
+  },
+  "semillas": 40,
+  "consumo_mediano": [
+   56.3547,
+   53.2049,
+   59.1799
+  ],
+  "bienestar": [
+   4.7433,
+   4.6817,
+   4.7991
+  ],
+  "pib_pc": [
+   99.4497,
+   96.0916,
+   102.8665
+  ],
+  "top1_riqueza": [
+   0.1079,
+   0.0927,
+   0.1251
+  ],
+  "gini_riqueza": [
+   0.492,
+   0.4834,
+   0.5003
+  ],
+  "hhi": [
+   0.1152,
+   0.0936,
+   0.1396
+  ],
+  "captura": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "confianza": [
+   0.7028,
+   0.7,
+   0.7051
+  ],
+  "congruencia": [
+   0.48,
+   0.3962,
+   0.57
+  ],
+  "antimonopolio": [
+   0.8415,
+   0.7577,
+   0.919
+  ],
+  "imp_capital": [
+   0.1246,
+   0.0866,
+   0.1645
+  ],
+  "presion_fiscal": [
+   0.2453,
+   0.2286,
+   0.2625
+  ],
+  "gasto_transferencias": [
+   0.1323,
+   0.1042,
+   0.1599
+  ]
+ },
+ "psi=2, reinforced, persuasion x3": {
+  "parametros": {
+   "rendimientos_escala": 2.0,
+   "poder_dinero": 2.0,
+   "canal_captura": false,
+   "menu_desregulador": true,
+   "donacion_beneficios": 0.1,
+   "fuerza_persuasion": 1.05
+  },
+  "semillas": 40,
+  "consumo_mediano": [
+   26.9689,
+   21.2993,
+   33.6038
+  ],
+  "bienestar": [
+   3.7656,
+   3.5451,
+   3.9857
+  ],
+  "pib_pc": [
+   60.4279,
+   52.7485,
+   68.8091
+  ],
+  "top1_riqueza": [
+   0.3933,
+   0.3292,
+   0.4605
+  ],
+  "gini_riqueza": [
+   0.6553,
+   0.6204,
+   0.6897
+  ],
+  "hhi": [
+   0.5204,
+   0.4203,
+   0.6226
+  ],
+  "captura": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "confianza": [
+   0.6832,
+   0.6782,
+   0.6882
+  ],
+  "congruencia": [
+   0.2288,
+   0.1413,
+   0.3225
+  ],
+  "antimonopolio": [
+   0.3326,
+   0.2188,
+   0.4448
+  ],
+  "imp_capital": [
+   0.0849,
+   0.0635,
+   0.1065
+  ],
+  "presion_fiscal": [
+   0.2385,
+   0.2227,
+   0.2547
+  ],
+  "gasto_transferencias": [
+   0.1277,
+   0.1073,
+   0.1493
+  ]
+ },
+ "psi=2, capture only": {
+  "parametros": {
+   "rendimientos_escala": 2.0,
+   "poder_dinero": 2.0,
+   "canal_agenda": false,
+   "canal_persuasion": false
+  },
+  "semillas": 40,
+  "consumo_mediano": [
+   11.3952,
+   10.5671,
+   12.1806
+  ],
+  "bienestar": [
+   3.1567,
+   3.0849,
+   3.2261
+  ],
+  "pib_pc": [
+   23.4776,
+   22.2382,
+   24.6692
+  ],
+  "top1_riqueza": [
+   0.3087,
+   0.2875,
+   0.3293
+  ],
+  "gini_riqueza": [
+   0.5399,
+   0.5245,
+   0.5554
+  ],
+  "hhi": [
+   0.9807,
+   0.9778,
+   0.9835
+  ],
+  "captura": [
+   0.9996,
+   0.9996,
+   0.9996
+  ],
+  "confianza": [
+   0.6012,
+   0.5973,
+   0.6052
+  ],
+  "congruencia": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "antimonopolio": [
+   0.9071,
+   0.8655,
+   0.9397
+  ],
+  "imp_capital": [
+   0.7794,
+   0.7638,
+   0.7915
+  ],
+  "presion_fiscal": [
+   0.5273,
+   0.5077,
+   0.5479
+  ],
+  "gasto_transferencias": [
+   0.5558,
+   0.5292,
+   0.5818
+  ]
+ }
+}
