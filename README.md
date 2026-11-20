@@ -65,4 +65,4 @@ Cada simulación queda fijada por su semilla. Los interruptores añadidos despu�
 
 ## Autor
 
-Manuel López Palma, Universitat Politècnica de Catalunya (UPC), Terrassa.
+Manuel López Palma, doctor ingeniero y licenciado en Ciencias Físicas. Profesor asociado del Departament d'Enginyeria Electrònica de la Universitat Politècnica de Catalunya (UPC), Terrassa.

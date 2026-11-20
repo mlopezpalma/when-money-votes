@@ -1,6 +1,7 @@
 # Encargo para la fábrica: libro sobre la democracia del dinero, contado con simulaciones
 
-Autor: Manuel López Palma · Idioma: español · Versión 2 (20-11-2026), sustituye a la anterior.
+Autor: Manuel López Palma, doctor ingeniero, licenciado en Ciencias Físicas y profesor asociado de la Universitat Politècnica de Catalunya (UPC). Así debe figurar en la solapa, la portadilla y la nota sobre el autor.
+Idioma: español · Versión 2 (20-11-2026), sustituye a la anterior.
 Este documento es la orden de trabajo completa; léelo entero antes de escribir.
 
 ## 1. Qué libro es
