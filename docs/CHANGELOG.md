@@ -72,9 +72,19 @@ Versión original conservada en la etiqueta git `v1-original`. Los resultados or
 | Paquete | Fuente del manuscrito en `docs/manuscrito_fuente.md`; tabla «qué archivo alimenta cada tabla y figura»; `robustez_R8.json` marcado como heredado | `REPRODUCIBILITY.md` | — |
 | Rectificación | El aviso de que la figura 6 de v2 tenía intervalos no pareados era erróneo: ya eran los corregidos, como comprobó el revisor | — | — |
 
+## División en dos artículos (21-11-2026, por decisión del autor)
+
+| Artículo | Contenido | Extensión | Fuente |
+|---|---|---|---|
+| Parte I: «When Money Votes, Part I: regulatory capture, electoral money and voice in an agent-based democracy» | Dinero privado: E1–E4, control de voz, R1–R3, R5–R7; tablas 1–4, figuras 1–5b | cuerpo de unas 6700 palabras; resumen de 264; 18 páginas | `docs/articulo_1_fuente.md` |
+| Parte II: «When Money Votes, Part II: vote weighting, benefit-linked loyalty and public debt in an agent-based democracy» | Sin dinero privado: E5–E7, barrido de lealtad (R4), rejilla de crecimiento (R8), control cruzado de menú; tablas 1–2, figura 1 | cuerpo de unas 4900 palabras; resumen de 263; 12 páginas | `docs/articulo_2_fuente.md` |
+
+`dividir_articulos.py` genera las dos fuentes a partir de `docs/manuscrito_fuente.md`. No cambia ninguna cifra: reordena el texto y añade resumen, introducción, discusión y conclusión de cada parte. Cada artículo dice en el resumen y en la introducción que es la primera o la segunda de dos partes y cuál es el tema de cada una. La Parte II resume el modelo base y remite a la Parte I y al ODD.
+
 ## Pendiente (no hecho)
 
-- Extensión: el cuerpo ronda las 9400 palabras contando tablas y pies; la guía de JASSS orienta a 5000–8000. No se ha condensado ni se han trasladado E5–E7 a un segundo artículo: es decisión del autor.
+- El documento de trabajo sigue siendo el texto único; las dos partes se editan en sus fuentes Markdown o en Word.
+- La Parte II cita a la Parte I como «en preparación»: decidir si se envían juntas a la misma revista.
 - Enlace a código y datos dentro del manuscrito, repositorio público, licencia y depósito: dependen del autor.
 - El documento de trabajo conserva el título antiguo y las figuras 3 y 6 antiguas; el PDF y el Word llevan los nuevos.
 - Controles de voz en R1, R1b, R2, R3, R5 y R7 (acotados en el texto; el revisor no los exige).
