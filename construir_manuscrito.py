@@ -16,6 +16,8 @@ os.makedirs(out, exist_ok=True)
 for k in sorted(F, key=len, reverse=True):
     shutil.copy(os.path.join(FIG, F[k]), os.path.join(out, F[k]))
     md = md.replace(f"[image: {k}]", f"![]({F[k]}){{width=100%}}")
+def vis_txt(x): return re.sub(r"\]\(.*?\)", "", x)
+
 def _anchos(m):
     """Reparte el ancho de las columnas según el contenido (pandoc usa el número de guiones de la fila separadora)."""
     filas = [l for l in m.group(0).strip("\n").split("\n")]
@@ -23,7 +25,10 @@ def _anchos(m):
     n = len(cel[0])
     if any(len(c) != n for c in cel): return m.group(0)
     vis = lambda s: len(re.sub(r"\]\(.*?\)", "", s))
-    w = [max(11, min(34, max(vis(c[j]) for i, c in enumerate(cel) if i != 1))) for j in range(n)]
+    w = [max(14, min(34, max(vis(c[j]) for i, c in enumerate(cel) if i != 1))) for j in range(n)]
+    tok = [max(len(t) for i, c in enumerate(cel) if i != 1 for t in vis_txt(c[j]).split() or [""]) for j in range(n)]
+    w = [max(x, 1.6 * t + 4) for x, t in zip(w, tok)]      # ninguna palabra o cifra partida
+    w = [max(x, 0.14 * sum(w)) for x in w]                 # ninguna columna por debajo del 14 % del ancho
     filas[1] = "|" + "|".join("-" * max(3, round(100 * x / sum(w))) for x in w) + "|"
     return "\n".join(filas) + "\n"
 md = re.sub(r"(?:^\|.*\|[ ]*\n){3,}", _anchos, md, flags=re.M)

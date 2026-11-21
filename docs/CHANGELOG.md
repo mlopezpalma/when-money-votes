@@ -54,14 +54,30 @@ Versión original conservada en la etiqueta git `v1-original`. Los resultados or
 | H15 | OLIGO: Wright y Sengupta (2015), JASSS 18(2) 3; Project Sid con autor Altera.AL | artículo 2 y referencias | Comprobado en la página de JASSS |
 | H16 | Tablas renumeradas (1–6); limitaciones separadas entre modelo base y extensiones; NaN → null en los JSON; declaración de IA ampliada | artículo, `resultados_articulo/` | Pendiente: figuras 3 y 6 sin regenerar, enlace al depósito, guía de JASSS |
 
+## Tercera ronda: respuesta a la segunda revisión externa (N01–N08), 21-11-2026
+
+| Incidencia | Cambio | Dónde | Resultado |
+|---|---|---|---|
+| N01 | La lealtad y la plataforma electoralista se activaban juntas. Interruptor nuevo `plataforma_electoral` (por defecto, el comportamiento original) y control cruzado lealtad {0, 3} × plataforma {no, sí} en E6 (dos electorados) y E7, semillas 0–39. No prerregistrado | `modelo.py`, `regimenes.decidir`, `n01_control.py`, `test_plataforma_electoral_separable`; artículo 3.7, 5.6, 5.7, resumen, conclusión | E6, voto igual: plataforma sola −0,7 % [−4,8; +3,5]; lealtad sin plataforma −4,7 % [−8,6; −0,9]; lealtad con el mismo menú −9,5 % [−13,9; −4,9]; conjunta −10,1 % (reproduce la cifra anterior). Voto por impuestos, mismo menú: −0,2 % [−3,2; +2,9]. E7: lealtad con el mismo menú −4,6 % [−7,5; −1,7] frente a deuda sola (la conjunta daba −2,5 %, sin distinguirse de cero); impagos 20 frente a 3, +0,43 [0,28; 0,58] por ejecución |
+| N02 | Calendario descrito según el motor: la política elegida rige ya para empresas y sucesiones del mismo año; momento de registro de cada indicador; peso de previsión 0,5 × educación | Artículo 3.3 y 3.4; ODD 3 | Sin cambio de código |
+| N03 | Herencia de empresas (todas al primer heredero), suelo de la utilidad y regularizador de la lealtad; E1 y E3 bien descritos | ODD 7.9, 7.10 y 8; artículo 3.6 y 3.7 | Sin cambio de código |
+| N04 | Sobol: corregida la propiedad matemática (la suma de índices totales puede superar 1); no se afirma el orden entre ψ y ε; retirada la frase sobre el ruido entre semillas; el análisis se declara no concluyente | Artículo 5.4 | — |
+| N05 | El efecto del programa de desregulación se da con el contraste que lo aísla (voz con menú − voz) | `contrastes.py`; artículo 5.8 | +1,9 [−1,1; +5,1]; −3,8 [−7,2; −0,5]; +2,7 [−1,5; +6,8]; −5,8 [−9,7; −2,0] para ψ = 0,5; 1; 1,5; 2 (coincide con el recálculo del revisor) |
+| N06 | Estimandos definidos por experimento; «por ciento» frente al comparador nombrado en lugar de «puntos» | Artículo 4 y 5.7 | — |
+| N07 | La referencia tras el impago es el año anterior, no dos años antes | Artículo 5.7, tabla 3 | Cifras sin cambio |
+| N08 | Retirada la imposibilidad de pérdida productiva por menor redistribución | Artículo 7, limitaciones | — |
+| Frases | Aplicada la lista de la sección 5 del informe: «strongest examined», «none of them joins», «changes little», «disappears», «costs nothing», «no effect», «none of these effects», «no concentration, hence no rents», «validation», «at every κ», atribución electoral de la menor confianza, «real economies», declaración sobre aprendizaje automático | Artículo | — |
+| Diagnósticos | El de 24 semillas de E6 se sustituye por promedios de 40 semillas archivados (`n01_individual.csv`); las cifras de la comprobación macroeconómica de 6 semillas se retiran del artículo | Artículo 5.6 y 6 | Con el mismo menú: prestaciones 4,1 % frente a 2,3 % del producto; jubilación 69,3 frente a 72,4; trabajan 86,7 % frente a 91,1 %; productividad final −3 %; producto por persona −8 % |
+| Figuras y tablas | Figura 3 con la barra del control de voz; figura 6 con rótulos nuevos, medida geométrica y el control de menú; tabla 6 con rótulo y sin cifras partidas; resumen de 284 palabras | `figuras_v3.py`, `construir_manuscrito.py` | Las figuras nuevas están en el PDF y el Word; el documento de trabajo conserva las antiguas |
+| Paquete | Fuente del manuscrito en `docs/manuscrito_fuente.md`; tabla «qué archivo alimenta cada tabla y figura»; `robustez_R8.json` marcado como heredado | `REPRODUCIBILITY.md` | — |
+| Rectificación | El aviso de que la figura 6 de v2 tenía intervalos no pareados era erróneo: ya eran los corregidos, como comprobó el revisor | — | — |
+
 ## Pendiente (no hecho)
 
-- Figura 3 sin la barra del control de voz y figura 6 con el rótulo antiguo «vote buying»; figuras en formato vectorial.
-- El título del documento de trabajo no se pudo cambiar desde aquí; el PDF y el Word llevan el título propuesto.
-- Controles de voz en R1, R1b, R2, R3, R5 y R7: sus contrastes siguen siendo frente a κ = 0 o entre configuraciones.
-- Datos individuales del diagnóstico de 24 semillas de E6 y de la comprobación macroeconómica de 6 semillas.
-- Sensibilidad global de E5–E7; constantes numéricas sin nombre; Sobol convergido (no exigido por la revisión).
-- Fuente primaria para la inversión bruta; fuentes para capital/producto y parte del trabajo.
-- Guía de envío y política de IA de JASSS (su web no admite lectura automática; la revisión comprobó que remite a COPE).
-- Repositorio público, licencia, depósito en CoMSES y enlace dentro del manuscrito.
+- Extensión: el cuerpo ronda las 9400 palabras contando tablas y pies; la guía de JASSS orienta a 5000–8000. No se ha condensado ni se han trasladado E5–E7 a un segundo artículo: es decisión del autor.
+- Enlace a código y datos dentro del manuscrito, repositorio público, licencia y depósito: dependen del autor.
+- El documento de trabajo conserva el título antiguo y las figuras 3 y 6 antiguas; el PDF y el Word llevan los nuevos.
+- Controles de voz en R1, R1b, R2, R3, R5 y R7 (acotados en el texto; el revisor no los exige).
+- Sensibilidad global de E5–E7; constantes numéricas sin nombre; Sobol convergido (el revisor no los exige).
+- Figuras en formato vectorial y como archivos separados.
 - Revisión por una persona.

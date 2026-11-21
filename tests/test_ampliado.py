@@ -61,6 +61,22 @@ def test_ruta_de_voz():
     assert ha[1]["confianza"] < hb[1]["confianza"] and ha[-1]["confianza"] < hb[-1]["confianza"] - 0.02   # pero la confianza diverge
 
 
+def test_plataforma_electoral_separable():
+    """N01: la plataforma electoralista se puede activar sin lealtad y la lealtad sin plataforma; por defecto no cambia nada."""
+    W = dict(estado_bienestar=True, restriccion_credito=True, semilla=5, n_inicial=300)
+    def fin(**k): return Sociedad(Parametros(**W, **k)).simular(40)[-1]["pib"]
+    assert fin(clientelismo=3.0) == fin(clientelismo=3.0, plataforma_electoral=True)        # comportamiento original intacto
+    assert fin() == fin(plataforma_electoral=False)
+    def menu(**k):
+        import simpol.regimenes as R
+        vistos = []; orig = R.electoralista; R.electoralista = lambda *a, **kw: (vistos.append(1), orig(*a, **kw))[1]
+        try: Sociedad(Parametros(**W, **k)).simular(8)          # dos elecciones
+        finally: R.electoralista = orig
+        return len(vistos)
+    assert menu(clientelismo=0.0, plataforma_electoral=True) == 2 and menu(clientelismo=3.0, plataforma_electoral=False) == 0
+    assert menu(clientelismo=3.0) == 2 and menu() == 0
+
+
 def test_deuda():
     s = Sociedad(Parametros(estado_bienestar=True, deuda_publica=True, clientelismo=3.0, crecimiento_ptf=0.004, semilla=4, n_inicial=300))
     previa = 0.0

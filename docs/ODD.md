@@ -101,7 +101,7 @@ Each year, in this fixed order (`Sociedad.paso`):
 5. **Legitimacy** (`_legitimidad`): trust is updated, unrest is computed, and a revolution may occur.
 6. **Recording** of about 60 indicators.
 
-The economy of year t runs under the policy chosen at the last election. A policy elected in year t applies from year t + 1. Indicators are recorded at the end of the year, so the recorded policy instruments are those just elected, while the recorded economic outcomes were produced under the previous policy.
+Timing in an election year (`Sociedad.paso`). The economy (step 1) runs under the policy chosen at the previous election. The policy elected in step 2 is assigned immediately, so steps 3 and 4 of the same year already use it: effective antitrust, entry barriers and break-ups in `_empresas`, and the inheritance tax in `_demografia`. Production, taxes and public spending use it from the next year's step 1. Recording (`_registrar`): HHI, margin, output, consumption and the budget are those computed in step 1, before the firm update of the year; capture, wealth shares, trust and population are as they stand at the end of the year; the policy instruments recorded are those just elected.
 
 All individuals are updated synchronously within each process (vectorised). The run stops early if fewer than 20 adults remain.
 
@@ -229,13 +229,13 @@ Base rate by regime: democracy and sortition 0.03, technocracy 0.04, oligarchy 0
 
 ### 7.9 Voting
 
-**Menu.** The status quo, five random reforms of it (Gaussian perturbations of each instrument; log-normal of spending shares) and seven archetypes: social-democratic, liberal, minimal state, pro-capital, redistributive, conservationist, collectivist. Three archetypes set antitrust at 0–0.05. Optional additions: a "deregulation" programme equal to the status quo with antitrust 0 (`menu_desregulador`); an "electoralist" programme (present when λ > 0): benefits +0.10, pension +0.10, retirement one year earlier, transfers × 1.3, paid by halving infrastructure and cutting education by 40 %, or by +3 points of deficit when debt is allowed.
+**Menu.** The status quo, five random reforms of it (Gaussian perturbations of each instrument; log-normal of spending shares) and seven archetypes: social-democratic, liberal, minimal state, pro-capital, redistributive, conservationist, collectivist. Three archetypes set antitrust at 0–0.05. Optional additions: a "deregulation" programme equal to the status quo with antitrust 0 (`menu_desregulador`); an "electoralist" programme (present when λ > 0 by default; the switch `plataforma_electoral` forces it on or off independently of λ, which is how the crossed control of `n01_control.py` separates loyalty from the menu): benefits +0.10, pension +0.10, retirement one year earlier, transfers × 1.3, paid by halving infrastructure and cutting education by 40 %, or by +3 points of deficit when debt is allowed.
 
-**Evaluation (`incidencia`).** For each programme and adult, next year's real net income is computed with this year's economy: labour income (recomputed for who would work under the programme's retirement age and benefit, with the wage adjusting to labour supply), raised by 0.4 · Δantitrust · m; capital income; profit reduced by 0.4 · Δantitrust; resource rent; the programme's taxes; an excess-burden factor (1 − ½ t²)(1 − 0.15 s)(1 − 0.25 z) with t the effective tax rate; the effect of security spending; transfers, benefits, and public education and health valued at cost and weighted (1 − 0.6 · wealth rank). Utility u_i = log(net income_i + expected pension), where a worker counts half the pension weighted by proximity to retirement cubed.
+**Evaluation (`incidencia`).** For each programme and adult, next year's real net income is computed with this year's economy: labour income (recomputed for who would work under the programme's retirement age and benefit, with the wage adjusting to labour supply), raised by 0.4 · Δantitrust · m; capital income; profit reduced by 0.4 · Δantitrust; resource rent; the programme's taxes; an excess-burden factor (1 − ½ t²)(1 − 0.15 s)(1 − 0.25 z) with t the effective tax rate; the effect of security spending; transfers, benefits, and public education and health valued at cost and weighted (1 − 0.6 · wealth rank). Utility u_i = log(max(net income_i + expected pension, 0.05 · c_sub)), where a worker counts half the pension weighted by proximity to retirement cubed and the floor at 5 % of subsistence avoids the logarithm of a non-positive number (`regimenes.incidencia`).
 
-Future index: Φ = 0.5 I_infra + 0.5 I_edu + 0.2 I_health + 0.2 a (1 − s) − 0.4 (extraction − 1) − 0.2 s − 0.2 z − debt burden, with debt burden = 4 d (1 + debt/Y)(1 + 20 · reputation premium) for a deficit d.
+Future index (enters U_i with weight 0.5 · education_i, see below): Φ = 0.5 I_infra + 0.5 I_edu + 0.2 I_health + 0.2 a (1 − s) − 0.4 (extraction − 1) − 0.2 s − 0.2 z − debt burden, with debt burden = 4 d (1 + debt/Y)(1 + 20 · reputation premium) for a deficit d.
 
-Benefit-linked loyalty: for a person receiving a benefit today, λ · 0.3 · clip(log(benefit under programme / benefit today), −1, 1) is added to u_i (λ = `clientelismo`). Any programme that maintains or raises the benefit is rewarded. This is a reduced form and not clientelism in the strict sense: no benefit is conditional on an individual's vote.
+Benefit-linked loyalty: for a person receiving a positive benefit today, λ · 0.3 · clip(log((benefit under programme + 0.05 · c_sub) / (benefit today + 0.05 · c_sub)), −1, 1) is added to u_i (λ = `clientelismo`). The regulariser 0.05 · c_sub keeps the term finite when a programme offers no benefit. Any programme that maintains or raises the benefit is rewarded. This is a reduced form and not clientelism in the strict sense: no benefit is conditional on an individual's vote.
 
 Total: U_i = (1 − h_i)(u_i + 0.5 f_i Φ) + h_i (mean u + 0.5 f_i Φ), with h_i altruism and f_i education.
 
@@ -263,7 +263,7 @@ Lifespan: 58 + 22 I_health + 8 · wealth rank · (1 − I_health) + individual s
 
 Births: one parent. People aged 22–40 have a child with yearly probability (`fecundidad`/19) · clip(c/c_sub, 0.3, 1.2) · (1.25 − 0.5 education), zero at the technical population cap of 6000. Child's ability: log-ability = 0.35 · parent's + noise; saving propensity and altruism are half inherited.
 
-Inheritance: tax at the voted rate on the excess over mean wealth (net of evasion); the rest, resource rights and firms go equally to living children, else siblings, else one random adult.
+Inheritance: tax at the voted rate on the excess over mean wealth (net of evasion); the rest goes to living children, else siblings, else one random adult. Wealth and resource rights are split equally among the heirs. Firms are not split: all the firms of the deceased go to the first heir in the list (`modelo.py`, `_demografia`, `self.emp_dueno[mias] = self.uid[hs[0]]`).
 
 ### 7.11 Legitimacy and revolution
 
@@ -279,12 +279,12 @@ Unrest: mean over adults of (1 − trust) × (1 if poor, else 0.5), poor meaning
 
 | Experiment | Parameters varied |
 |---|---|
-| E1 dial | κ ∈ {0, 0.5, 1, 2, 4} |
+| E1 dial | κ ∈ {0, 0.25, 0.5, 1, 1.5, 2, 3, 4} |
 | E2 channels | `canal_agenda`, `canal_persuasion`, `canal_captura` at κ = 2, including all three off (voice-route control) |
-| E3 reversibility | κ set to 0 at year 100 or 200 |
+| E3 reversibility | κ from 0 to 2 at year 100; from 2 to 0 at year 100 or 200; two constant controls (κ = 0 and κ = 2); 300 years |
 | E4 global sensitivity | 12 parameters in `articulo.RANGOS`, Latin hypercube, 300 points × 10 seeds × κ ∈ {0, 2} |
 | E5 vote weighting | `tipo_voto`, `factor_impuestos`, `restriccion_credito` |
-| E6 benefit-linked loyalty | `estado_bienestar`, `clientelismo` λ ∈ {0 … 4} |
+| E6 benefit-linked loyalty | `estado_bienestar`, `clientelismo` λ ∈ {0 … 4}; crossed control λ ∈ {0, 3} × `plataforma_electoral` ∈ {off, on} |
 | E7 debt | `deuda_publica`, `regla_fiscal`, `coste_impago`, `perdida_bancaria`, `crecimiento_ptf` |
 | R1–R8 robustness | see `docs/PREREGISTRO_ROBUSTEZ.md` and `docs/CHANGELOG.md` |
 

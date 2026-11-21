@@ -55,6 +55,8 @@ class Parametros:
     limite_deuda: float = 1.5       # deuda/PIB a partir de la cual nadie presta: impago
     clientelismo: float = 0.0       # compra de votos: 0 = nadie la intenta; >0 = el gobierno ofrece un programa
                                     # electoralista y los beneficiarios premian a quien mantiene su prestación
+    plataforma_electoral: object = None  # None: el programa electoralista entra en el menú si clientelismo > 0 (comportamiento
+                                    # original); True/False lo fuerza, para separar lealtad y menú (revisión N01)
     restriccion_credito: bool = False  # True: la educación privada depende de lo que la familia puede pagar
     coste_educacion: float = 1.5    # renta (en medianas) con la que una familia costea sola toda la educación
     # --- constantes políticas (antes fijas en el código; los valores por defecto son los originales) ---

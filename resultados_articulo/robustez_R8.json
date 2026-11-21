@@ -1,4 +1,5 @@
 {
+ "_AVISO": "Archivo heredado: los intervalos de este JSON NO son pareados. Los intervalos de R8 que usa el artículo están en contrastes.json (clave H03_R8).",
  "g=0.004 | no debt": {
   "semillas": 30,
   "antimonopolio": [

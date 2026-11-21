@@ -1,0 +1,358 @@
+{
+ "E6 voto igual": {
+  "medias": {
+   "lealtad 0, sin plataforma": {
+    "consumo_mediano": 70.0176,
+    "log_consumo_periodo": 2.2406,
+    "impagos": 0.0,
+    "gana_electoralista": 0.0,
+    "ptf_final": 22.656,
+    "pib_pc_final": 119.8397,
+    "actividad_final": 0.9429,
+    "prestaciones_pib_media200": 0.0226,
+    "presion_fiscal_media200": 0.3167,
+    "edad_jubilacion_media200": 72.1389,
+    "tasa_actividad_media200": 0.9073,
+    "gasto_educacion_media200": 0.3116,
+    "gasto_infra_media200": 0.1747,
+    "gasto_transferencias_media200": 0.1908,
+    "inactivos_con_subsidio_media200": 0.02,
+    "deuda_pib_media200": 0.0
+   },
+   "lealtad 0, con plataforma": {
+    "consumo_mediano": 69.7598,
+    "log_consumo_periodo": 2.2486,
+    "impagos": 0.0,
+    "gana_electoralista": 0.8,
+    "ptf_final": 22.2105,
+    "pib_pc_final": 118.4808,
+    "actividad_final": 0.944,
+    "prestaciones_pib_media200": 0.0227,
+    "presion_fiscal_media200": 0.317,
+    "edad_jubilacion_media200": 72.4332,
+    "tasa_actividad_media200": 0.9112,
+    "gasto_educacion_media200": 0.3039,
+    "gasto_infra_media200": 0.1622,
+    "gasto_transferencias_media200": 0.212,
+    "inactivos_con_subsidio_media200": 0.0198,
+    "deuda_pib_media200": 0.0
+   },
+   "lealtad 3, sin plataforma": {
+    "consumo_mediano": 66.968,
+    "log_consumo_periodo": 2.1838,
+    "impagos": 0.0,
+    "gana_electoralista": 0.0,
+    "ptf_final": 21.8339,
+    "pib_pc_final": 114.1987,
+    "actividad_final": 0.9353,
+    "prestaciones_pib_media200": 0.0345,
+    "presion_fiscal_media200": 0.3283,
+    "edad_jubilacion_media200": 69.7111,
+    "tasa_actividad_media200": 0.8786,
+    "gasto_educacion_media200": 0.288,
+    "gasto_infra_media200": 0.1713,
+    "gasto_transferencias_media200": 0.2307,
+    "inactivos_con_subsidio_media200": 0.0222,
+    "deuda_pib_media200": 0.0
+   },
+   "lealtad 3, con plataforma": {
+    "consumo_mediano": 63.092,
+    "log_consumo_periodo": 2.1366,
+    "impagos": 0.0,
+    "gana_electoralista": 1.15,
+    "ptf_final": 21.5836,
+    "pib_pc_final": 109.0022,
+    "actividad_final": 0.9293,
+    "prestaciones_pib_media200": 0.0413,
+    "presion_fiscal_media200": 0.3481,
+    "edad_jubilacion_media200": 69.2529,
+    "tasa_actividad_media200": 0.8666,
+    "gasto_educacion_media200": 0.2804,
+    "gasto_infra_media200": 0.1585,
+    "gasto_transferencias_media200": 0.2445,
+    "inactivos_con_subsidio_media200": 0.0221,
+    "deuda_pib_media200": 0.0
+   }
+  },
+  "contrastes relativos": {
+   "plataforma sola (0,sí - 0,no)": [
+    -0.007,
+    -0.0481,
+    0.0351
+   ],
+   "lealtad sola (3,no - 0,no)": [
+    -0.0473,
+    -0.086,
+    -0.0085
+   ],
+   "lealtad con el mismo menú (3,sí - 0,sí)": [
+    -0.0947,
+    -0.1394,
+    -0.0488
+   ],
+   "intervención conjunta (3,sí - 0,no)": [
+    -0.1011,
+    -0.1386,
+    -0.0637
+   ],
+   "interacción (dif. de logaritmos)": [
+    -0.051,
+    -0.1179,
+    0.0154
+   ]
+  }
+ },
+ "E6 voto por impuestos": {
+  "medias": {
+   "lealtad 0, sin plataforma": {
+    "consumo_mediano": 73.4317,
+    "log_consumo_periodo": 2.3126,
+    "impagos": 0.0,
+    "gana_electoralista": 0.0,
+    "ptf_final": 22.7313,
+    "pib_pc_final": 123.563,
+    "actividad_final": 0.9537,
+    "prestaciones_pib_media200": 0.0153,
+    "presion_fiscal_media200": 0.2614,
+    "edad_jubilacion_media200": 72.307,
+    "tasa_actividad_media200": 0.9292,
+    "gasto_educacion_media200": 0.3396,
+    "gasto_infra_media200": 0.2074,
+    "gasto_transferencias_media200": 0.1294,
+    "inactivos_con_subsidio_media200": 0.0196,
+    "deuda_pib_media200": 0.0
+   },
+   "lealtad 0, con plataforma": {
+    "consumo_mediano": 71.9096,
+    "log_consumo_periodo": 2.308,
+    "impagos": 0.0,
+    "gana_electoralista": 0.725,
+    "ptf_final": 22.1666,
+    "pib_pc_final": 120.6444,
+    "actividad_final": 0.9494,
+    "prestaciones_pib_media200": 0.0166,
+    "presion_fiscal_media200": 0.2617,
+    "edad_jubilacion_media200": 72.7059,
+    "tasa_actividad_media200": 0.9251,
+    "gasto_educacion_media200": 0.3244,
+    "gasto_infra_media200": 0.1925,
+    "gasto_transferencias_media200": 0.1358,
+    "inactivos_con_subsidio_media200": 0.0219,
+    "deuda_pib_media200": 0.0
+   },
+   "lealtad 3, sin plataforma": {
+    "consumo_mediano": 75.0965,
+    "log_consumo_periodo": 2.3272,
+    "impagos": 0.0,
+    "gana_electoralista": 0.0,
+    "ptf_final": 22.673,
+    "pib_pc_final": 124.8781,
+    "actividad_final": 0.9513,
+    "prestaciones_pib_media200": 0.0201,
+    "presion_fiscal_media200": 0.2599,
+    "edad_jubilacion_media200": 71.8454,
+    "tasa_actividad_media200": 0.9205,
+    "gasto_educacion_media200": 0.3345,
+    "gasto_infra_media200": 0.2116,
+    "gasto_transferencias_media200": 0.1299,
+    "inactivos_con_subsidio_media200": 0.0221,
+    "deuda_pib_media200": 0.0
+   },
+   "lealtad 3, con plataforma": {
+    "consumo_mediano": 71.7358,
+    "log_consumo_periodo": 2.2861,
+    "impagos": 0.0,
+    "gana_electoralista": 0.9,
+    "ptf_final": 22.1115,
+    "pib_pc_final": 119.3671,
+    "actividad_final": 0.9396,
+    "prestaciones_pib_media200": 0.0253,
+    "presion_fiscal_media200": 0.2716,
+    "edad_jubilacion_media200": 71.619,
+    "tasa_actividad_media200": 0.9073,
+    "gasto_educacion_media200": 0.3121,
+    "gasto_infra_media200": 0.1916,
+    "gasto_transferencias_media200": 0.153,
+    "inactivos_con_subsidio_media200": 0.0246,
+    "deuda_pib_media200": 0.0
+   }
+  },
+  "contrastes relativos": {
+   "plataforma sola (0,sí - 0,no)": [
+    -0.0205,
+    -0.0605,
+    0.0236
+   ],
+   "lealtad sola (3,no - 0,no)": [
+    0.0243,
+    -0.0104,
+    0.0605
+   ],
+   "lealtad con el mismo menú (3,sí - 0,sí)": [
+    -0.0024,
+    -0.0323,
+    0.0288
+   ],
+   "intervención conjunta (3,sí - 0,no)": [
+    -0.0229,
+    -0.064,
+    0.022
+   ],
+   "interacción (dif. de logaritmos)": [
+    -0.0264,
+    -0.0699,
+    0.0173
+   ]
+  }
+ },
+ "E7 deuda": {
+  "medias": {
+   "lealtad 0, sin plataforma": {
+    "consumo_mediano": 1.9741,
+    "log_consumo_periodo": 0.2453,
+    "impagos": 0.1,
+    "gana_electoralista": 0.0,
+    "ptf_final": 1.8707,
+    "pib_pc_final": 2.9867,
+    "actividad_final": 0.9387,
+    "prestaciones_pib_media200": 0.0241,
+    "presion_fiscal_media200": 0.3533,
+    "edad_jubilacion_media200": 72.258,
+    "tasa_actividad_media200": 0.9014,
+    "gasto_educacion_media200": 0.3093,
+    "gasto_infra_media200": 0.1619,
+    "gasto_transferencias_media200": 0.2151,
+    "inactivos_con_subsidio_media200": 0.0194,
+    "deuda_pib_media200": 0.5399
+   },
+   "lealtad 0, con plataforma": {
+    "consumo_mediano": 2.0257,
+    "log_consumo_periodo": 0.2667,
+    "impagos": 0.075,
+    "gana_electoralista": 0.05,
+    "ptf_final": 1.8759,
+    "pib_pc_final": 3.0704,
+    "actividad_final": 0.9349,
+    "prestaciones_pib_media200": 0.0263,
+    "presion_fiscal_media200": 0.355,
+    "edad_jubilacion_media200": 72.2552,
+    "tasa_actividad_media200": 0.8981,
+    "gasto_educacion_media200": 0.3062,
+    "gasto_infra_media200": 0.1673,
+    "gasto_transferencias_media200": 0.2119,
+    "inactivos_con_subsidio_media200": 0.0218,
+    "deuda_pib_media200": 0.5152
+   },
+   "lealtad 3, sin plataforma": {
+    "consumo_mediano": 1.9296,
+    "log_consumo_periodo": 0.19,
+    "impagos": 0.35,
+    "gana_electoralista": 0.0,
+    "ptf_final": 1.8624,
+    "pib_pc_final": 2.9471,
+    "actividad_final": 0.9313,
+    "prestaciones_pib_media200": 0.04,
+    "presion_fiscal_media200": 0.3675,
+    "edad_jubilacion_media200": 70.0204,
+    "tasa_actividad_media200": 0.8692,
+    "gasto_educacion_media200": 0.3,
+    "gasto_infra_media200": 0.1686,
+    "gasto_transferencias_media200": 0.2132,
+    "inactivos_con_subsidio_media200": 0.0214,
+    "deuda_pib_media200": 0.651
+   },
+   "lealtad 3, con plataforma": {
+    "consumo_mediano": 2.0238,
+    "log_consumo_periodo": 0.22,
+    "impagos": 0.5,
+    "gana_electoralista": 0.6,
+    "ptf_final": 1.8682,
+    "pib_pc_final": 3.089,
+    "actividad_final": 0.931,
+    "prestaciones_pib_media200": 0.0395,
+    "presion_fiscal_media200": 0.3671,
+    "edad_jubilacion_media200": 70.6534,
+    "tasa_actividad_media200": 0.8754,
+    "gasto_educacion_media200": 0.3074,
+    "gasto_infra_media200": 0.1751,
+    "gasto_transferencias_media200": 0.1995,
+    "inactivos_con_subsidio_media200": 0.0216,
+    "deuda_pib_media200": 0.6449
+   },
+   "sin deuda": {
+    "consumo_mediano": 2.0076,
+    "log_consumo_periodo": 0.2949,
+    "impagos": 0.0,
+    "gana_electoralista": 0.0,
+    "ptf_final": 1.8668,
+    "pib_pc_final": 3.0939,
+    "actividad_final": 0.9358,
+    "prestaciones_pib_media200": 0.0278,
+    "presion_fiscal_media200": 0.3494,
+    "edad_jubilacion_media200": 71.7632,
+    "tasa_actividad_media200": 0.8934,
+    "gasto_educacion_media200": 0.2932,
+    "gasto_infra_media200": 0.1597,
+    "gasto_transferencias_media200": 0.2325,
+    "inactivos_con_subsidio_media200": 0.0204,
+    "deuda_pib_media200": 0.0
+   }
+  },
+  "contrastes relativos": {
+   "plataforma sola (0,sí - 0,no)": [
+    0.0215,
+    -0.0156,
+    0.0616
+   ],
+   "lealtad sola (3,no - 0,no)": [
+    -0.0539,
+    -0.0838,
+    -0.0236
+   ],
+   "lealtad con el mismo menú (3,sí - 0,sí)": [
+    -0.0456,
+    -0.0752,
+    -0.0168
+   ],
+   "intervención conjunta (3,sí - 0,no)": [
+    -0.025,
+    -0.0559,
+    0.0079
+   ],
+   "interacción (dif. de logaritmos)": [
+    0.0088,
+    -0.0369,
+    0.0558
+   ],
+   "deuda sola (0,no - sin deuda)": [
+    -0.0484,
+    -0.0825,
+    -0.0138
+   ]
+  },
+  "impagos": {
+   "eventos": {
+    "lealtad 0, sin plataforma": 4,
+    "lealtad 0, con plataforma": 3,
+    "lealtad 3, sin plataforma": 14,
+    "lealtad 3, con plataforma": 20,
+    "sin deuda": 0
+   },
+   "lealtad con el mismo menú, por ejecución": [
+    0.425,
+    0.275,
+    0.575
+   ],
+   "plataforma sola, por ejecución": [
+    -0.025,
+    -0.15,
+    0.1
+   ],
+   "conjunta, por ejecución": [
+    0.4,
+    0.2,
+    0.6
+   ]
+  }
+ }
+}

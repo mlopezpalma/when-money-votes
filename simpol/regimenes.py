@@ -209,7 +209,8 @@ def decidir(soc):
     if p.menu_desregulador:   # desregular sin tener que comprar el resto de un paquete
         from dataclasses import replace as _rep
         cands.append(_rep(soc.politica, nombre="desregulacion", antimonopolio=0.0))
-    if p.estado_bienestar and p.clientelismo > 0:
+    plataforma = p.clientelismo > 0 if p.plataforma_electoral is None else bool(p.plataforma_electoral)
+    if p.estado_bienestar and plataforma:
         cands.append(electoralista(soc.politica, p.deuda_publica))
     llm = p.decisor_llm
     if llm is not None:

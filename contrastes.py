@@ -29,7 +29,8 @@ out["H01_E2"] = {f"{a}-{b}": par(d, a, b) for a, b in (("YV", "Y0"), ("YVC", "YV
 d = carga("robustez_R6_individual.csv", "consumo_mediano"); d.update(carga("robustez_R6c_individual.csv", "consumo_mediano")); out["H01_R6"] = {}
 for psi in ("0.5", "1", "1.5", "2"):
     p = f"psi={psi} | "; o = {"voz - sin dinero": par(d, p + "voice only", p + "no money"), "voz con menú desregulador - sin dinero": par(d, p + "voice only, dereg. menu", p + "no money"),
-                              "captura - voz": par(d, p + "capture only", p + "voice only")}
+                              "captura - voz": par(d, p + "capture only", p + "voice only"),
+                              "menú desregulador solo (voz con menú - voz)": par(d, p + "voice only, dereg. menu", p + "voice only")}
     for m in (1, 2, 3):
         e = p + f"electoral reinforced, persuasion x{m}"
         o[f"electoral x{m} - voz con menú"] = par(d, e, p + "voice only, dereg. menu"); o[f"captura - electoral x{m}"] = par(d, p + "capture only", e)
