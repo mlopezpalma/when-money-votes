@@ -71,19 +71,17 @@ a1 = "\n\n".join(["# " + T1, AUTOR, "## Abstract", RES1,
 a1 = cambia(a1, "(Section 5.8)", "(Section 5.5)", None)
 for mal in ("E5", "E6", "E7", "λ", "loyalty", "Figure 6", "Table 5", "Table 6", "R8", "R4"):
     assert mal not in a1.split("### Model availability")[0].replace("Part II studies vote weighting, benefit-linked loyalty", "").replace("benefit-linked electoral loyalty and public debt. All of them are off", "").replace(T2, ""), mal
-open("docs/articulo_1_fuente.md", "w", encoding="utf-8").write(a1)
 
 # ============================================================ PARTE II ===========================================================
 RES2 = ("A recurrent claim about democracy holds that universal suffrage lets governments earn votes with public money, through benefits and debt, at the expense of work "
-        "and growth. We test three versions of it in an agent-based society with no private money in politics. Individuals work, save, inherit and vote on taxes, "
-        "spending, the retirement age, pensions, inactivity benefits and the deficit. First, weighting votes by taxes paid raises median consumption by 17% and leaves "
+        "and growth. We test three versions of it in an agent-based society with no private money in politics. Individuals vote on taxes, "
+        "spending, the retirement age, pensions, benefits and the deficit. First, weighting votes by taxes paid raises median consumption by 17% and leaves "
         "wealth concentration unchanged: the weighted electorate chooses a smaller state, fewer transfers and more public education, at the price of lower trust and more "
         "relative poverty. The model gives transfers no insurance or demand role, which favours this result. Second, when benefit recipients reward any platform that "
         "maintains their benefits, median consumption falls by 9% at loyalty λ = 3 with the menu of platforms held fixed; no clear effect is detected at λ = 1, and none "
-        "under tax-weighted votes. The fall comes with earlier retirement, higher taxes and less public education. An additional electoral platform on the ballot has no "
+        "under tax-weighted votes. It comes with earlier retirement and higher taxes. An additional electoral platform on the ballot has no "
         "detectable effect by itself. Third, in a slow-growing economy the option to borrow lowers consumption by about 5% without any loyalty; loyalty lowers it by a "
-        "further 5% and raises defaults from 3 to 20 in 40 runs. Where growth exceeds the interest rate, debt without loyalty has no detectable cost. The largest loss "
-        "found here is a fifth of the loss that regulatory capture produces in Part I, but the two dials have no common unit. These experiments are exploratory: they have "
+        "further 5% and raises defaults from 3 to 20 in 40 runs. Where growth exceeds the interest rate, debt without loyalty has no detectable cost. These experiments are exploratory: they have "
         "no global sensitivity analysis.")
 INTRO2 = "\n\n".join(["## 1. Introduction",
     que(19, "A symmetric concern").replace("A symmetric concern is voiced from the other side of the debate: that under universal suffrage", "A long-standing concern about democracy is that under universal suffrage") .replace(" A model of money in democracy should be able to test both concerns with the same rules.", ""),
@@ -169,7 +167,52 @@ a2 = "\n\n".join(["# " + T2, AUTOR, "## Abstract", RES2,
 sin_marcas = a2.replace("image: Figure 6", "")
 for mal in ("Figure 6", "Table 3.", "Section 5.5", "Section 5.6", "Section 5.7", "Section 5.8", "### 5.5", "### 5.8", "R8", "E1–E4", "E4"):
     assert mal not in sin_marcas, mal
-open("docs/articulo_2_fuente.md", "w", encoding="utf-8").write(a2)
+
+# ================================================ TERCERA REVISIÓN (22-11-2026): ajustes menores ================================================
+DISP = ("Code, the full ODD description, a reproducibility statement, experiment scripts and the result of every individual run are available to reviewers, in a copy without "
+        "author information, at [LINK TO BE INSERTED BEFORE SUBMISSION]. They will be deposited in a public archive with a permanent identifier on acceptance.")
+VIEJA = "Code, the full ODD description, a reproducibility statement, experiment scripts and the result of every individual run will be deposited in the CoMSES Computational Model Library on submission."
+CUANDO = (" Consumption statistics of a year are taken at the end of that year over the adults then alive, after the year's deaths and comings of age, using the consumption "
+          "each of them had in the year's economy step.")
+# --- Parte I
+a1 = cambia(a1, "Section 5.8", "Section 5.5", None)
+a1 = cambia(a1, "Voters keep choosing strong antitrust at every κ examined; the failure is one of enforcement.",
+            "In the dial experiment voters keep choosing strong antitrust at every κ examined; the failure is one of enforcement.")
+a1 = cambia(a1, "Outcomes are means over the last 20 years of each run.", "Outcomes are means over the last 20 years of each run." + CUANDO)
+a1 = cambia(a1, VIEJA, DISP)
+# --- Parte II
+a2 = cambia(a2, "Outcomes are means over the last 20 years of each run.", "Outcomes are means over the last 20 years of each run." + CUANDO)
+a2 = cambia(a2, VIEJA, DISP)
+a2 = cambia(a2, "raises median consumption by 17% and leaves wealth concentration unchanged: the weighted electorate",
+            "raises median consumption by 17%, while the top 1% wealth share stays close to 6% in the runs analysed: the weighted electorate")
+a2 = cambia(a2, "(paired contrast) and leaves wealth concentration unchanged (Table 1, Figure 1).",
+            "(paired contrast), while the top 1% wealth share stays between 5.6% and 6.3% in every electorate (Table 1, Figure 1).")
+a2 = cambia(a2, "has a cost that appears only when loyalty is strong. Neither changes the concentration of wealth or of markets.",
+            "has a cost that is established here at λ = 3. In the runs analysed neither moved the top 1% wealth share or market concentration appreciably.")
+a2 = cambia(a2, "raised median consumption by 17% and left wealth concentration close to unchanged, in a model",
+            "raised median consumption by 17% and left the top 1% wealth share close to 6%, in a model")
+a2 = cambia(a2, "### 5.2 Benefit-linked loyalty: costly only when loyalty is strong", "### 5.2 Benefit-linked loyalty: a cost at λ = 3")
+a2 = cambia(a2, "no clear effect is detected at λ = 1, and none under tax-weighted votes.",
+            "none is detected under tax-weighted votes. Lower values of λ were run only together with an additional electoral platform, so they do not locate a threshold of loyalty by itself.")
+a2 = cambia(a2, "The largest fall observed is at λ = 3.",
+            "The largest fall observed is at λ = 3. Every point of this sweep switches on loyalty and the electoral platform together; only λ = 3 has the crossed control, so the sweep "
+            "does not by itself establish a threshold for loyalty alone.")
+a2 = cambia(a2, "loyalty lowers it by a further 5% and raises defaults from 3 to 20 in 40 runs.",
+            "in that separate experiment, loyalty lowers consumption by about 5% relative to debt alone and raises defaults from 3 to 20 in 40 runs. The percentages of the two "
+            "experiments use different scenarios and time windows and should not be added.")
+a2 = cambia(a2, "and under slow growth with a further loss of about 5% and more frequent defaults.",
+            "and, in the separate debt experiment under slow growth, lowered consumption by about 5% relative to debt alone, with more frequent defaults.")
+a2 = cambia(a2, "with the expected sign and a moderate size, and only under strong loyalty.", "with the expected sign and a moderate size at the loyalty level for which it was isolated, λ = 3.")
+a2 = cambia(a2, "Part I shows that neither could make a captured regulator apply it.",
+            "Part I shows, under equal votes only, that a captured regulator does not apply what voters choose; capture was not combined with weighted votes in either paper.")
+a2 = cambia(a2, "rises by 0.3·λ·ln((benefit offered + c₀) / (benefit received + c₀)), clipped to \\[−1, 1\\], where c₀ is 5% of subsistence consumption",
+            "rises by 0.3·λ·c, where c is ln((benefit offered + c₀) / (benefit received + c₀)) clipped to \\[−1, 1\\] before the multiplication, and c₀ is 5% of subsistence consumption")
+a2 = cambia(a2, "| E5 Vote weighting | equal, 1 + 5·taxes, proportional to taxes, census;", "| E5 Vote weighting | equal, 1 + 5·(taxes paid / mean taxes), proportional to taxes paid, census;")
+a2 = cambia(a2, "| Vote = 1 + 5 × taxes paid |", "| Vote = 1 + 5 × (taxes paid / mean) |")
+fila6 = [l for l in a2.split("\n") if l.startswith("| E6 Benefit-linked loyalty")][0]; fila7 = [l for l in a2.split("\n") if l.startswith("| E7 Debt")][0]
+assert fila6.split("|")[3].strip() == "5" and fila7.split("|")[3].strip() == "6", (fila6, fila7)
+a2 = a2.replace(fila6, fila6.replace("| 5 |", "| 9 (5 + 4 of the crossed control) |")).replace(fila7, cambia(fila7, "with tax-proportional votes |", "with tax-proportional votes; plus the crossed control |").replace("| 6 |", "| 8 (6 + 2 of the crossed control) |"))
+open("docs/articulo_1_fuente.md", "w", encoding="utf-8").write(a1); open("docs/articulo_2_fuente.md", "w", encoding="utf-8").write(a2)
 
 def cuenta(t):
     c = t.split("### References")[0]; r = t.split("## Abstract")[1].split("**Keywords")[0]; return len(c.split("## 1. Introduction")[1].split()), len(r.split())

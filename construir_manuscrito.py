@@ -52,5 +52,19 @@ if anon:
 nombre = "manuscrito_anonimo" if anon else "manuscrito"
 open(os.path.join(out, nombre + ".md"), "w", encoding="utf-8").write(md)
 subprocess.run(["pandoc", nombre + ".md", "-o", nombre + ".docx", "--from", "markdown+pipe_tables+tex_math_dollars", "--resource-path", "."], cwd=out, check=True)
+def _figura_con_su_pie(docx):
+    """Marca «conservar con el siguiente» en cada párrafo que contiene una figura, para que no se separe de su pie (tercera revisión)."""
+    import zipfile, shutil
+    tmp = docx + ".tmp"; zin = zipfile.ZipFile(docx); zout = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
+    def marca(m):
+        par = m.group(0)
+        if "<w:drawing" not in par or "<w:keepNext" in par: return par
+        return par.replace("<w:pPr>", "<w:pPr><w:keepNext/>", 1) if "<w:pPr>" in par else re.sub(r"(<w:p(?: [^>]*)?>)", r"\1<w:pPr><w:keepNext/></w:pPr>", par, count=1)
+    for it in zin.infolist():
+        d = zin.read(it.filename)
+        if it.filename == "word/document.xml": d = re.sub(r"<w:p[ >].*?</w:p>", marca, d.decode("utf-8"), flags=re.S).encode("utf-8")
+        if not it.filename.endswith("/"): zout.writestr(it, d)
+    zout.close(); zin.close(); shutil.move(tmp, docx)
+_figura_con_su_pie(os.path.join(out, nombre + ".docx"))
 subprocess.run(["soffice", "--headless", "--convert-to", "pdf", nombre + ".docx"], cwd=out, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 print("ok", os.path.join(out, nombre + ".pdf"), len(md.split()), "palabras")
