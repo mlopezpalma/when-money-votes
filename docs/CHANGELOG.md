@@ -95,3 +95,8 @@ Dictamen: las dos partes «listas con cambios menores»; sin simulaciones nuevas
 - Sensibilidad global de E5–E7; constantes numéricas sin nombre; Sobol convergido (el revisor no los exige).
 - Figuras en formato vectorial (opcional; las PNG separadas ya están en `resultados_articulo/figuras/` y la guía de JASSS las admite).
 - Revisión por una persona.
+
+## 22-11-2026 — Versión para el International Journal of Microsimulation
+
+- `adaptar_ijm.py`, `construir_ijm.py`, `figuras_ijm.py`: formato de la revista (PDF A4, resumen <= 250 palabras, 4 palabras clave, rótulos encima, ecuaciones numeradas, APA, declaraciones obligatorias, sección 3.8 sobre IA). Ningún resultado cambia.
+- Párrafo de posición frente a la microsimulación dinámica; tabla de R6 traspuesta; fuentes de la tabla de verosimilitud en la nota; figuras redibujadas apiladas a tamaño real.
