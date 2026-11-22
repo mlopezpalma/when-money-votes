@@ -81,6 +81,10 @@ Versión original conservada en la etiqueta git `v1-original`. Los resultados or
 
 `dividir_articulos.py` genera las dos fuentes a partir de `docs/manuscrito_fuente.md`. No cambia ninguna cifra: reordena el texto y añade resumen, introducción, discusión y conclusión de cada parte. Cada artículo dice en el resumen y en la introducción que es la primera o la segunda de dos partes y cuál es el tema de cada una. La Parte II resume el modelo base y remite a la Parte I y al ODD.
 
+## Ajustes tras la tercera revisión externa (22-11-2026)
+
+Dictamen: las dos partes «listas con cambios menores»; sin simulaciones nuevas. Aplicado: referencias de sección de la Parte I; alcance de la frase del resumen sobre antimonopolio (E1); en la Parte II, parte del 1 % más rico en lugar de «concentración sin cambio», efecto aislado de la lealtad solo en λ = 3, E6 y E7 sin sumar, frase sobre la Parte I y el voto ponderado, fórmula de lealtad, recuento de escenarios y normalización del voto en rótulos; momento de cálculo de las estadísticas de consumo (artículos y ODD); figura con su pie; figura de la Parte II con paneles apilados; declaración de disponibilidad igual en versión identificada y anónima; copia del paquete anonimizada para revisores; segundo sistema de IA identificado; borrador de carta al editor. Falta el enlace al material dentro de los PDF y la licencia.
+
 ## Pendiente (no hecho)
 
 - El documento de trabajo sigue siendo el texto único; las dos partes se editan en sus fuentes Markdown o en Word.
@@ -89,5 +93,5 @@ Versión original conservada en la etiqueta git `v1-original`. Los resultados or
 - El documento de trabajo conserva el título antiguo y las figuras 3 y 6 antiguas; el PDF y el Word llevan los nuevos.
 - Controles de voz en R1, R1b, R2, R3, R5 y R7 (acotados en el texto; el revisor no los exige).
 - Sensibilidad global de E5–E7; constantes numéricas sin nombre; Sobol convergido (el revisor no los exige).
-- Figuras en formato vectorial y como archivos separados.
+- Figuras en formato vectorial (opcional; las PNG separadas ya están en `resultados_articulo/figuras/` y la guía de JASSS las admite).
 - Revisión por una persona.

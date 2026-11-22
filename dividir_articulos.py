@@ -160,7 +160,7 @@ que(376, "The model is written"); que(378, "**Use of AI tools.**")
 disp2 = "### Model availability\n\n" + ln(376).replace("SciPy is used for the Sobol sample and Matplotlib for figures", "Matplotlib is used for figures") + "\n\n" + ln(378)
 quiere = ("Acemoglu", "Chancel", "Grimm", "Koster", "Lindert", "Zheng")
 refs2 = "### References\n\n" + "\n\n".join(l for l in L[381:418] if l.startswith(quiere)) + \
-        "\n\nLópez Palma, M. (in preparation). " + T1 + ". Companion paper."
+        "\n\nLópez Palma, M. (submitted). " + T1 + ". Companion manuscript, submitted together with this one."
 a2 = "\n\n".join(["# " + T2, AUTOR, "## Abstract", RES2,
                   "**Keywords:** agent-based model, vote weighting, electoral loyalty, public debt, sovereign default, redistribution",
                   INTRO2, REL2, MOD2, DIS2, "## 5. Results", r55.rstrip(), r56.rstrip(), r57.rstrip(), PLA2, DISC2, "## 8. Conclusion", CON2, disp2, refs2]) + "\n"
@@ -173,7 +173,7 @@ DISP = ("Code, the full ODD description, a reproducibility statement, experiment
         "author information, at [LINK TO BE INSERTED BEFORE SUBMISSION]. They will be deposited in a public archive with a permanent identifier on acceptance.")
 VIEJA = "Code, the full ODD description, a reproducibility statement, experiment scripts and the result of every individual run will be deposited in the CoMSES Computational Model Library on submission."
 CUANDO = (" Consumption statistics of a year are taken at the end of that year over the adults then alive, after the year's deaths and comings of age, using the consumption "
-          "each of them had in the year's economy step.")
+          "each of them had in the year's economy step. Output per head divides the year's output by the population at the end of the year.")
 # --- Parte I
 a1 = cambia(a1, "Section 5.8", "Section 5.5", None)
 a1 = cambia(a1, "Voters keep choosing strong antitrust at every κ examined; the failure is one of enforcement.",
@@ -201,7 +201,7 @@ a2 = cambia(a2, "loyalty lowers it by a further 5% and raises defaults from 3 to
             "in that separate experiment, loyalty lowers consumption by about 5% relative to debt alone and raises defaults from 3 to 20 in 40 runs. The percentages of the two "
             "experiments use different scenarios and time windows and should not be added.")
 a2 = cambia(a2, "and under slow growth with a further loss of about 5% and more frequent defaults.",
-            "and, in the separate debt experiment under slow growth, lowered consumption by about 5% relative to debt alone, with more frequent defaults.")
+            "and, in the separate debt experiment under slow growth, loyalty lowered the geometric mean of median consumption by about 5% relative to debt without loyalty, with the menu held fixed and with more frequent defaults.")
 a2 = cambia(a2, "with the expected sign and a moderate size, and only under strong loyalty.", "with the expected sign and a moderate size at the loyalty level for which it was isolated, λ = 3.")
 a2 = cambia(a2, "Part I shows that neither could make a captured regulator apply it.",
             "Part I shows, under equal votes only, that a captured regulator does not apply what voters choose; capture was not combined with weighted votes in either paper.")
@@ -212,6 +212,11 @@ a2 = cambia(a2, "| Vote = 1 + 5 × taxes paid |", "| Vote = 1 + 5 × (taxes paid
 fila6 = [l for l in a2.split("\n") if l.startswith("| E6 Benefit-linked loyalty")][0]; fila7 = [l for l in a2.split("\n") if l.startswith("| E7 Debt")][0]
 assert fila6.split("|")[3].strip() == "5" and fila7.split("|")[3].strip() == "6", (fila6, fila7)
 a2 = a2.replace(fila6, fila6.replace("| 5 |", "| 9 (5 + 4 of the crossed control) |")).replace(fila7, cambia(fila7, "with tax-proportional votes |", "with tax-proportional votes; plus the crossed control |").replace("| 6 |", "| 8 (6 + 2 of the crossed control) |"))
+open("docs/articulo_1_fuente.md", "w", encoding="utf-8").write(a1); open("docs/articulo_2_fuente.md", "w", encoding="utf-8").write(a2)
+
+IA_A = "Two successive drafts were then reviewed by a second AI system at the author's request and corrected in response."
+IA_B = "Successive drafts were then reviewed by a second AI system (ChatGPT, OpenAI) at the author's request and corrected in response."
+a1 = cambia(a1, IA_A, IA_B); a2 = cambia(a2, IA_A, IA_B)
 open("docs/articulo_1_fuente.md", "w", encoding="utf-8").write(a1); open("docs/articulo_2_fuente.md", "w", encoding="utf-8").write(a2)
 
 def cuenta(t):
