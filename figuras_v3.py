@@ -39,7 +39,7 @@ def n01g(e):   # efecto relativo pareado frente a sin deuda, media geométrica d
     bs = x[np.random.default_rng(20261120).integers(0, 40, (20000, 40))].mean(1); return tuple(100 * (np.exp(z) - 1) for z in (x.mean(), *np.percentile(bs, [2.5, 97.5])))
 e5, e6, e7 = v["E5 vote weighting"], v["E6 vote buying"], v["E7 debt, slow growth"]; c = lambda o: tuple(o["consumo_mediano"]); g = lambda o: tuple(100 * x for x in o["consumo_periodo_vs_sin_deuda"])
 fig, ax = plt.subplots(3, 1, figsize=(8.6, 11.4))   # tres paneles apilados: rótulos legibles a ancho de página
-barras(ax[0], [("One person, one vote", c(e5["one person, one vote"]), AZ), ("Vote = 1 + 5 × taxes paid", c(e5["vote = 1 + 5 x taxes paid"]), AZ), ("Proportional to taxes", c(e5["vote proportional to taxes"]), AZ),
+barras(ax[0], [("One person, one vote", c(e5["one person, one vote"]), AZ), ("Vote = 1 + 5 × (taxes paid / mean)", c(e5["vote = 1 + 5 x taxes paid"]), AZ), ("Proportional to taxes", c(e5["vote proportional to taxes"]), AZ),
                ("Census (top half of taxpayers)", c(e5["census (top half of taxpayers)"]), AZ), ("One vote, credit-constrained schooling", c(e5["one vote, credit-constrained schooling"]), AZ),
                ("Proportional, credit-constrained", c(e5["tax-proportional, credit-constrained"]), AZ)], "E5: median consumption, last 20 years", "model units")
 barras(ax[1], [("Equal vote, no loyalty, no platform", c(e6["equal vote, no vote buying"]), AZ), ("Equal vote, platform only (λ = 0)", n01c("E6 voto igual", "lealtad 0, con plataforma"), VE),
@@ -50,5 +50,5 @@ barras(ax[1], [("Equal vote, no loyalty, no platform", c(e6["equal vote, no vote
 barras(ax[2], [("Debt, no loyalty, no platform", g(e7["debt, no vote buying"]), AZ), ("Debt, platform only (λ = 0)", n01g("lealtad 0, con plataforma"), VE), ("Debt, loyalty only (λ = 3, no platform)", n01g("lealtad 3, sin plataforma"), VE),
                ("Debt, λ = 3 + platform", g(e7["debt, loyalty 3"]), AZ), ("… default without recession or bank loss", g(e7["debt, loyalty 3, costless default"]), AZ),
                ("… deficit cap 1%", g(e7["debt, loyalty 3, deficit cap 1%"]), AZ), ("… tax-proportional votes", g(e7["debt, loyalty 3, tax-proportional vote"]), GR)],
-       "E7: geometric mean of median consumption, years 21–200, vs no debt (paired)", "%", cero=True)
+       "E7: geometric mean of median consumption, years 21–200, vs no debt", "%", cero=True)
 fig.tight_layout(); fig.savefig(f"{F}/fig6_voting.png"); plt.close(fig); print("ok")
