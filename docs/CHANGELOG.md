@@ -100,3 +100,8 @@ Dictamen: las dos partes «listas con cambios menores»; sin simulaciones nuevas
 
 - `adaptar_ijm.py`, `construir_ijm.py`, `figuras_ijm.py`: formato de la revista (PDF A4, resumen <= 250 palabras, 4 palabras clave, rótulos encima, ecuaciones numeradas, APA, declaraciones obligatorias, sección 3.8 sobre IA). Ningún resultado cambia.
 - Párrafo de posición frente a la microsimulación dinámica; tabla de R6 traspuesta; fuentes de la tabla de verosimilitud en la nota; figuras redibujadas apiladas a tamaño real.
+
+## 27-11-2026 — Artículo único para el IJM
+
+- El editor (M. Richiardi, 26-11) confirma que la revista admite modelos de agentes y el uso declarado de IA, y que un envío combinado es coherente con la extensión habitual. `fusionar_ijm.py` funde las dos partes en `docs/ijm_articulo.md` (9 400 palabras, 8 tablas, 7 figuras). Ningún resultado cambia.
+- Versiones de IA declaradas: Claude Fable 5.2 mediante Claude Code (consta en los commits); ChatGPT, modelo GPT-6 Astra Pro (indicado por el autor).
