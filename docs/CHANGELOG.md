@@ -105,3 +105,8 @@ Dictamen: las dos partes «listas con cambios menores»; sin simulaciones nuevas
 
 - El editor (M. Richiardi, 26-11) confirma que la revista admite modelos de agentes y el uso declarado de IA, y que un envío combinado es coherente con la extensión habitual. `fusionar_ijm.py` funde las dos partes en `docs/ijm_articulo.md` (9 400 palabras, 8 tablas, 7 figuras). Ningún resultado cambia.
 - Versiones de IA declaradas: Claude Fable 5.2 mediante Claude Code (consta en los commits); ChatGPT, modelo GPT-6 Astra Pro (indicado por el autor).
+
+## 27-11-2026 — Enviado al International Journal of Microsimulation
+
+- Artículo único enviado por el formulario de la revista. Referencia del envío: **2026:44:1**. Archivos: `IJM_WHEN_MONEY_VOTES.pdf` (generado de `docs/ijm_articulo.md`, commit `573d055` o posterior) y carta al editor.
+- Repositorio público con licencia MIT y documentación en inglés (`docs/en/`).
