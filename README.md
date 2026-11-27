@@ -1,4 +1,23 @@
-# simpol
+# when-money-votes
+
+Agent-based model of money, voting and public finances in a simulated democracy. Code, model description and run outputs for the manuscript **"When Money Votes: private money, benefit-linked loyalty and public debt in an agent-based democracy"** (Manuel López Palma, Universitat Politècnica de Catalunya), submitted to the *International Journal of Microsimulation*.
+
+- **Model:** Python package `simpol/` (NumPy is the only dependency of the model; SciPy for the Sobol sample, Matplotlib for figures). A 200-year run of 800 initial adults takes under one second on a laptop core.
+- **Model description:** `docs/ODD.md` (ODD protocol, in English).
+- **Reproduction:** `REPRODUCIBILITY.md` lists the command that regenerates each table and figure, the seeds and the file each number comes from.
+- **Outputs of every individual run:** `resultados_articulo/`.
+- **Manuscript source:** `docs/ijm_articulo.md`, built by `adaptar_ijm.py`, `fusionar_ijm.py` and `construir_ijm.py`.
+- **Tests:** `python -m pytest tests` (17 tests).
+
+The population is synthetic and no parameter is estimated from data: the model compares mechanisms and does not forecast or cost a policy for any country.
+
+**Use of generative AI.** The code, the analysis and plotting scripts and the first drafts of the manuscript were produced with a generative AI system (Claude Fable 5.2, Anthropic, through Claude Code) under the direction of the author, and reviewed by a second AI system (ChatGPT, OpenAI; model GPT-6 Astra Pro). The author is responsible for the content. See Section 3.8 of the manuscript.
+
+**Licence:** MIT (see `LICENSE`). Most internal documentation, code comments and identifiers are in Spanish.
+
+---
+
+# simpol (documentación en español)
 
 Simulador de sociedades artificiales para estudiar formas de gobierno, dinero en la política, monopolios, materias primas, prestaciones y deuda pública. Modelo basado en agentes en Python; la única dependencia del modelo es NumPy (matplotlib solo para las figuras).
 
