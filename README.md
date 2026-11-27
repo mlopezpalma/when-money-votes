@@ -3,6 +3,7 @@
 Agent-based model of money, voting and public finances in a simulated democracy. Code, model description and run outputs for the manuscript **"When Money Votes: private money, benefit-linked loyalty and public debt in an agent-based democracy"** (Manuel López Palma, Universitat Politècnica de Catalunya), submitted to the *International Journal of Microsimulation*.
 
 - **Model:** Python package `simpol/` (NumPy is the only dependency of the model; SciPy for the Sobol sample, Matplotlib for figures). A 200-year run of 800 initial adults takes under one second on a laptop core.
+- **English documentation:** start at [`docs/en/README.md`](docs/en/README.md): user guide, glossary of the Spanish identifiers, pre-registered protocols and revision history.
 - **Model description:** `docs/ODD.md` (ODD protocol, in English).
 - **Reproduction:** `REPRODUCIBILITY.md` lists the command that regenerates each table and figure, the seeds and the file each number comes from.
 - **Outputs of every individual run:** `resultados_articulo/`.
