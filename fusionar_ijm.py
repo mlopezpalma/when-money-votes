@@ -5,7 +5,7 @@ El editor del International Journal of Microsimulation indicó (26-11-2026) que 
 extensión habitual de la revista. No cambia ningún resultado: reordena, renumera tablas, figuras y secciones, y reescribe
 las frases que remitían de una parte a la otra. Cada sustitución se comprueba con assert."""
 import re, os
-from adaptar_ijm import rep, div, rotulo, nota, comprobar, MARCA_VERSION
+from adaptar_ijm import rep, div, rotulo, nota, comprobar, MARCA_VERSION, MARCA_ENLACE
 AQUI = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(AQUI, "docs")
 P1 = open(os.path.join(DOCS, "ijm_parte_1.md"), encoding="utf-8").read()
 P2 = open(os.path.join(DOCS, "ijm_parte_2.md"), encoding="utf-8").read()
@@ -162,6 +162,11 @@ md = (cab + "## Abstract\n\n" + RESUMEN + "\n\n**Keywords:** agent-based microsi
 assert md.count("(Claude, Anthropic; " + MARCA_VERSION + ")") == 2 and md.count("(ChatGPT, OpenAI; " + MARCA_VERSION + ")") == 2
 md = md.replace("(Claude, Anthropic; " + MARCA_VERSION + ")", "(Claude Fable 5.2, Anthropic, used through Claude Code)")
 md = md.replace("(ChatGPT, OpenAI; " + MARCA_VERSION + ")", "(ChatGPT, OpenAI; model GPT-6 Astra Pro)")
+
+# enlace al material y licencia
+URL = "https://github.com/mlopezpalma/when-money-votes"
+assert md.count(MARCA_ENLACE) == 1 and md.count("The model code is open-source.") == 1
+md = md.replace(MARCA_ENLACE, URL).replace("The model code is open-source.", "The model code is open-source (MIT licence).")
 
 for malo in ("Part I", "Part II", "submitted)", "companion", "either paper", "first of two", "second of two", MARCA_VERSION):
     assert malo not in md, malo

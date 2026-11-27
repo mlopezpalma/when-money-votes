@@ -48,6 +48,8 @@ if anon:
     md, a = re.subn(r'::: \{custom-style="IJMAuthor"\}\n.*?\n:::\n\n::: \{custom-style="IJMAffil"\}\n.*?\n:::\n', "", md, flags=re.S); assert a == 1
     md = md.replace("(López Palma, submitted)", "(Author, submitted)").replace("López Palma, M. (submitted)", "Author (submitted)")
     md = md.replace("are available at [LINK", "are available to reviewers, in a copy without author information, at [LINK")
+    md = md.replace("are available at https://github.com/mlopezpalma/when-money-votes", "are available in a public repository whose address is withheld for anonymous review and given to the editor")
+    assert "mlopezpalma" not in md
     for dato in ("López", "Lopez", "UPC", "Catalunya", "Terrassa", "upc.edu"): assert dato not in md, dato
     refs = md.split("## References\n")
     lista = sorted([r.strip() for r in refs[1].strip().split("\n\n")], key=lambda r: re.sub(r"[^a-z ]", "", r.lower()))
