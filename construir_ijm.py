@@ -147,5 +147,5 @@ for p in d.paragraphs:
 d.save(docx)
 subprocess.run(["soffice", "--headless", "--convert-to", "pdf", nombre + ".docx"], cwd=out, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 for f in os.listdir(out):
-    if f.endswith(".png") or f.endswith(".md"): os.remove(os.path.join(out, f))
+    if f.endswith(".png") or f == nombre + ".md": os.remove(os.path.join(out, f))      # solo los temporales de esta construcción
 print("ok", os.path.join(out, nombre + ".pdf"))
